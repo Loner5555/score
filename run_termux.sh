@@ -16,7 +16,7 @@ clear
 echo -e "${CYAN}======================================================${NC}"
 echo -e "${GREEN}    THPT LÊ QUÝ ĐÔN - TỰ ĐỘNG LẤY ĐIỂM (TERMUX)${NC}"
 echo -e "${CYAN}======================================================${NC}"
-echo -e "${YELLOW}[*] Phiên bản: Hỗ trợ Khối 10, 11, 12 & Đầy đủ 4 kỳ thi${NC}"
+echo -e "${YELLOW}[*] Phiên bản: Hỗ trợ Khối 10, 11, 12 & Đầy đủ 7 đợt thi (tự đồng bộ Firestore)${NC}"
 echo ""
 
 # 1. Đảm bảo quyền truy cập bộ nhớ điện thoại (/sdcard)
@@ -45,18 +45,26 @@ fi
 PERIOD="${1}"
 if [ -z "$PERIOD" ]; then
     echo -e "${CYAN}--- VUI LÒNG CHỌN KỲ THI TRA CỨU ---${NC}"
-    echo "  [1] Giữa Kì 1 (2026 - 2027)  (Mặc định - Đang có dữ liệu)"
+    echo "  [0] Tự động lấy đợt thi mới nhất từ Firestore (Khuyên dùng)"
+    echo "  [1] Giữa Kì 1 (2026 - 2027)  (Đang có sao lưu)"
     echo "  [2] Cuối Kì 1 (2026 - 2027)"
     echo "  [3] Giữa Kì 2 (2026 - 2027)"
     echo "  [4] Cuối Kì 2 (2026 - 2027)"
+    echo "  [5] Thi Thử Tốt Nghiệp Lần 1 (2026 - 2027)"
+    echo "  [6] Thi Thử Tốt Nghiệp Lần 2 (2026 - 2027)"
+    echo "  [7] Thi Thử Tốt Nghiệp Lần 3 (2026 - 2027)"
     echo ""
-    read -p "Nhập số (1-4) hoặc bấm Enter để chọn mặc định: " choice
+    read -p "Nhập số (0-7) hoặc bấm Enter để chọn đợt mới nhất: " choice
 
     case "$choice" in
+        1) PERIOD="GiuaHKI_2026_2027" ;;
         2) PERIOD="CuoiHKI_2026_2027" ;;
         3) PERIOD="GiuaHKII_2026_2027" ;;
         4) PERIOD="CuoiHKII_2026_2027" ;;
-        *) PERIOD="GiuaHKI_2026_2027" ;;
+        5) PERIOD="ThiThTtNghipLn1_20262027" ;;
+        6) PERIOD="ThiThTtNghipLn2_20262027" ;;
+        7) PERIOD="ThiThTtNghipLn3_20262027" ;;
+        *) PERIOD="--latest" ;;
     esac
 fi
 
@@ -82,7 +90,11 @@ for D in "${DEST_DIRS[@]}"; do
         if [ -f "Bang_diem_tu_dong.xlsx" ]; then
             cp -f "Bang_diem_tu_dong.xlsx" "$D/" 2>/dev/null && COPIED=1
         fi
-        cp -f backup_${PERIOD}.json backup_latest.json "$D/" 2>/dev/null || true
+        if [ "$PERIOD" = "--latest" ]; then
+            cp -f backup_*.json "$D/" 2>/dev/null || true
+        else
+            cp -f "backup_${PERIOD}.json" backup_latest.json "$D/" 2>/dev/null || true
+        fi
         if [ $COPIED -eq 1 ]; then
             SAVE_PATH="$D"
             break
@@ -97,7 +109,11 @@ if [ $COPIED -eq 1 ]; then
     echo -e " 📁 Vị trí lưu: ${YELLOW}${SAVE_PATH}${NC}"
     echo -e " 📄 File 1: ${GREEN}Bang_diem_THPT_Le_Quy_Don_Khoi_12.xlsx${NC} (Tách 12A1->12A10, TBM, Xếp hạng)"
     echo -e " 📄 File 2: ${GREEN}Bang_diem_tu_dong.xlsx${NC} (Tổng hợp cả 3 Khối 10, 11, 12)"
-    echo -e " 📄 File 3: ${GREEN}backup_${PERIOD}.json${NC} (Bản sao lưu 0 Quota cho kỳ thi ${PERIOD})"
+    if [ "$PERIOD" = "--latest" ]; then
+        echo -e " 📄 File 3: ${GREEN}backup_*.json${NC} (Bản sao lưu 0 Quota cho đợt thi mới nhất)"
+    else
+        echo -e " 📄 File 3: ${GREEN}backup_${PERIOD}.json${NC} (Bản sao lưu 0 Quota cho kỳ thi ${PERIOD})"
+    fi
     echo -e " 👉 Bạn mở ứng dụng 'Tệp' (Files) hoặc 'Zalo/Excel' trên điện thoại là thấy ngay!"
 else
     echo -e " 📄 File được lưu tại thư mục hiện tại: $(pwd)"

@@ -37,7 +37,7 @@
     header h1 { font-size: 1rem; font-weight: 700; color: var(--primary); }
     header span { font-size: .78rem; color: var(--muted); }
 
-    main { max-width: 820px; margin: 0 auto; padding: 32px 16px 60px; display: flex; flex-direction: column; gap: 20px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 16px 60px; display: flex; flex-direction: column; gap: 20px; }
 
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
     .card h2 { font-size: .9rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 16px; }
@@ -529,6 +529,217 @@
       box-shadow: 0 1px 3px rgba(0,0,0,.2);
     }
 
+    /* ── Period selector enhancements (matching updated web) ── */
+    .period-top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+      font-size: .82rem; font-weight: 700; color: #334155;
+    }
+    .badge-latest {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+      padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700;
+    }
+    .badge-latest .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.85); } }
+    .badge-cache-stale {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+      padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700;
+    }
+    .period-status-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 12px; font-size: .76rem; color: var(--muted);
+    }
+    .period-chip {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+      padding: 3px 9px; border-radius: 999px; font-size: .73rem; font-weight: 600;
+      cursor: pointer; transition: .15s; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .period-chip:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .period-chip.ready { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .period-chip.cached { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+    .period-chip.active { background: #1d4ed8; border-color: #1d4ed8; color: white; }
+    .btn-sync-sm {
+      border: 1px solid #bfdbfe; background: #eff6ff; color: var(--primary);
+      font-size: .76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+      cursor: pointer; transition: .15s;
+    }
+    .btn-sync-sm:hover { background: #dbeafe; }
+
+    /* ── Result quick action toolbar ── */
+    .tool-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .btn-tool {
+      background: #f8fafc; color: #1e293b; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: .84rem; font-weight: 600;
+      cursor: pointer; transition: .15s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-tool:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .btn-tool.active { background: #1e40af; color: white; border-color: #1e40af; }
+
+    /* ── Table controls, search clear & row flash ── */
+    .table-controls {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .table-controls select {
+      min-width: 145px; flex: 0 0 auto; padding: 6px 10px; font-size: .8rem; border-radius: 6px;
+    }
+    .search-wrap { position: relative; display: inline-flex; align-items: center; }
+    .search-wrap input {
+      padding: 6px 28px 6px 12px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: .82rem; width: 220px; font-family: inherit;
+    }
+    .search-wrap input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .search-clear {
+      position: absolute; right: 6px; border: none; background: transparent; color: #94a3b8;
+      font-size: .95rem; cursor: pointer; padding: 0 4px; display: none; line-height: 1;
+    }
+    .search-clear:hover { color: #ef4444; }
+    .filter-count-pill {
+      font-size: .74rem; color: #475569; background: #f1f5f9;
+      padding: 3px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .student-link {
+      color: inherit; text-decoration: none; cursor: pointer; border-bottom: 1px dashed transparent;
+    }
+    .student-link:hover { color: var(--primary); border-bottom-color: var(--primary); }
+    @keyframes rowFlash {
+      0%, 100% { background: transparent; }
+      20%, 60% { background: #fef08a; }
+    }
+    tr.row-flash td { animation: rowFlash 2.2s ease; }
+
+    /* ── Analytics / Histogram panel ── */
+    .sub-panel {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 20px;
+    }
+    .sub-panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .sub-panel-title {
+      font-size: .96rem; font-weight: 800; color: #0f172a;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sub-panel-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sub-panel-controls select { min-width: 130px; flex: 0 0 auto; padding: 6px 10px; font-size: .8rem; border-radius: 7px; }
+    .mini-stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px; margin-bottom: 14px;
+    }
+    .mini-stat {
+      background: white; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; text-align: center;
+    }
+    .mini-stat .val { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .mini-stat .lbl { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+    .histogram-wrap {
+      background: white; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 12px 10px; overflow-x: auto;
+    }
+    .histogram {
+      display: flex; align-items: flex-end; gap: 8px; height: 175px; min-width: 360px;
+      padding-top: 24px; border-bottom: 1px solid #cbd5e1;
+    }
+    .hist-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      height: 100%; justify-content: flex-end; position: relative;
+    }
+    .hist-count {
+      font-size: .7rem; font-weight: 700; color: #334155; margin-bottom: 3px; white-space: nowrap;
+    }
+    .hist-bar {
+      width: 100%; max-width: 56px; border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      transition: height .35s ease; min-height: 2px; position: relative;
+    }
+    .hist-bar.high { background: linear-gradient(180deg, #10b981 0%, #047857 100%); }
+    .hist-bar.mid  { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); }
+    .hist-bar.low  { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); }
+    .hist-bar.bad  { background: linear-gradient(180deg, #f87171 0%, #dc2626 100%); }
+    .hist-labels {
+      display: flex; gap: 8px; min-width: 360px; margin-top: 6px;
+    }
+    .hist-label {
+      flex: 1; text-align: center; font-size: .72rem; font-weight: 600; color: #475569;
+    }
+
+    /* ── Comparison panel ── */
+    .delta-up { color: #047857; font-weight: 700; }
+    .delta-down { color: #dc2626; font-weight: 700; }
+    .delta-flat { color: #64748b; font-weight: 600; }
+    .compare-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    .compare-box {
+      background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .compare-box h4 { font-size: .85rem; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
+    .compare-list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: .8rem;
+    }
+    .compare-list-item:last-child { border-bottom: none; }
+
+    /* ── Student Report Card Modal ── */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px); z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: white; border-radius: 16px; max-width: 680px; width: 100%;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,.35);
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      padding: 18px 22px; background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: white; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      border-radius: 16px 16px 0 0;
+    }
+    .modal-body { padding: 20px 22px; }
+    .score-chip-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px; margin: 12px 0 18px;
+    }
+    .score-chip {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 9px;
+      padding: 10px 8px; text-align: center;
+    }
+    .score-chip .subj { font-size: .72rem; font-weight: 700; color: var(--muted); }
+    .score-chip .pt { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .score-chip.combo { background: #eff6ff; border-color: #bfdbfe; }
+    .score-chip.combo .pt { color: #1d4ed8; font-size: 1.12rem; }
+    .score-chip .rk { font-size: .68rem; color: #475569; margin-top: 2px; }
+
+    /* HOF metric select */
+    .hof-metric-select {
+      padding: 5px 10px; border-radius: 20px; font-size: .78rem; font-weight: 700;
+      background: #1e293b; color: #fef08a; border: 1px solid rgba(234, 179, 8, 0.5);
+      cursor: pointer; flex: 0 0 auto; min-width: auto;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .search-wrap input { width: 170px; }
+      .hof-card { padding: 16px; }
+      .podium-box { min-width: 100%; order: unset !important; min-height: auto; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #studentModal, #studentModal * { visibility: visible; }
+      #studentModal { position: static; background: white; padding: 0; }
+      .modal-card { box-shadow: none; border: none; max-height: none; }
+      .no-print { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -548,12 +759,31 @@
   <!-- Config card -->
   <div class="card">
     <h2>⚙️ Cấu hình Kỳ thi &amp; Khối</h2>
-    <div class="row-flex" style="margin-bottom:12px">
-      <select id="selPeriod">
-        <option value="GiuaHKI_2026_2027" selected>Giữa Kì 1 – 2026/2027</option>
-        <option value="CuoiHKI_2026_2027">Cuối Kì 1 – 2026/2027</option>
-        <option value="GiuaHKII_2026_2027">Giữa Kì 2 – 2026/2027</option>
-        <option value="CuoiHKII_2026_2027">Cuối Kì 2 – 2026/2027</option>
+    <div class="period-top-row">
+      <label for="selPeriod" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+        📅 Chọn đợt thi:
+      </label>
+      <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="periodLatestBadge" class="badge-latest" style="display:inline-flex;">
+          <span class="dot"></span> Đợt thi mới nhất
+        </span>
+        <button id="btnPickLatest" type="button" onclick="selectLatestPeriod()" style="display:none; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-size:.74rem; font-weight:700; padding:3px 10px; border-radius:999px; cursor:pointer;">
+          ↩ Về đợt mới nhất
+        </button>
+        <span id="periodStaleBadge" class="badge-cache-stale" style="display:none;">
+          ⚠️ Có bản điểm mới trên Server
+        </span>
+      </div>
+    </div>
+    <div class="row-flex" style="margin-bottom:10px">
+      <select id="selPeriod" style="font-weight:700; flex:1.6;">
+        <option value="GiuaHKI_2026_2027">Giữa Kì 1 (2026 - 2027)</option>
+        <option value="CuoiHKI_2026_2027">Cuối Kì 1 (2026 - 2027)</option>
+        <option value="GiuaHKII_2026_2027">Giữa Kì 2 (2026 - 2027)</option>
+        <option value="CuoiHKII_2026_2027">Cuối Kì 2 (2026 - 2027)</option>
+        <option value="ThiThTtNghipLn1_20262027">Thi Thử Tốt Nghiệp Lần 1 (2026 - 2027)</option>
+        <option value="ThiThTtNghipLn2_20262027">Thi Thử Tốt Nghiệp Lần 2 (2026 - 2027)</option>
+        <option value="ThiThTtNghipLn3_20262027" selected>Thi Thử Tốt Nghiệp Lần 3 (2026 - 2027)</option>
       </select>
       <select id="selGrades" multiple style="min-height:90px; flex:1">
         <option value="10" selected>Khối 10</option>
@@ -561,14 +791,23 @@
         <option value="12" selected>Khối 12</option>
       </select>
     </div>
+    <div id="periodStatusBar" class="period-status-bar">
+      <span id="periodSyncStatus">💡 Sẵn sàng đồng bộ tự động danh sách đợt thi mới nhất từ trường.</span>
+      <span id="periodQuickChips" style="display:inline-flex; gap:5px; flex-wrap:wrap;"></span>
+    </div>
     <div class="sbd-hint" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-top:1px dashed var(--border); padding-top:10px;">
       <div>
         <span>Firebase DB: </span>
         <code id="dbBadge" style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:.75rem; color:#0f172a;">ai-studio-hthngtracuimthig-...</code>
       </div>
-      <button type="button" onclick="syncConfigFromWeb(true)" style="border:none; background:#eff6ff; color:var(--primary); font-size:.78rem; font-weight:600; padding:4px 10px; border-radius:6px; cursor:pointer;">
-        🔄 Tự động dò Database ID mới
-      </button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-sync-sm" onclick="syncPeriodsFromFirestore(true)">
+          🔄 Đồng bộ danh sách đợt thi
+        </button>
+        <button type="button" class="btn-sync-sm" onclick="syncConfigFromWeb(true)">
+          🔧 Dò Database ID mới
+        </button>
+      </div>
     </div>
   </div>
 
@@ -597,9 +836,14 @@
       <div>
         <span id="sbdCount">0 SBD</span> · Mỗi dòng một SBD 8 chữ số.
       </div>
-      <button id="btnLoadCache" onclick="loadFromCache()" style="display:none; border:none; background:#dcfce7; color:#15803d; font-size:.78rem; font-weight:600; padding:3px 8px; border-radius:4px; cursor:pointer;">
-        💾 Xem lại dữ liệu đã lưu
-      </button>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button id="btnLoadCache" onclick="loadFromCache()" style="display:none; border:none; background:#dcfce7; color:#15803d; font-size:.78rem; font-weight:600; padding:4px 9px; border-radius:5px; cursor:pointer;">
+          💾 Xem lại dữ liệu đã lưu
+        </button>
+        <button id="btnClearCache" onclick="clearCurrentCache()" title="Xoá cache của kỳ thi đang chọn" style="display:none; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; font-size:.74rem; font-weight:600; padding:3px 8px; border-radius:5px; cursor:pointer;">
+          🗑️ Xoá cache
+        </button>
+      </div>
     </div>
   </div>
 
@@ -684,9 +928,75 @@
       <div id="backupFeedback" style="display:none; margin-top:10px; font-size:.84rem; font-weight:600; padding:8px 12px; border-radius:6px;"></div>
     </div>
 
-    <button id="btnDownload" onclick="downloadXLSX()" style="margin-bottom: 20px;">
+    <button id="btnDownload" onclick="downloadXLSX()" style="margin-bottom: 12px;">
       ⬇️ Tải xuống Bang_diem_loc_theo_SBD.xlsx
     </button>
+
+    <!-- Quick Analytics & Comparison Toolbar -->
+    <div class="tool-bar">
+      <button type="button" class="btn-tool" id="btnToggleAnalytics" onclick="toggleSubPanel('analytics')">
+        📊 Phổ điểm &amp; Phân tích
+      </button>
+      <button type="button" class="btn-tool" id="btnToggleCompare" onclick="toggleSubPanel('compare')">
+        📈 So sánh tiến bộ 2 kỳ thi
+      </button>
+    </div>
+
+    <!-- Collapsible Analytics / Histogram Panel -->
+    <div id="analyticsPanel" class="sub-panel" style="display:none;">
+      <div class="sub-panel-header">
+        <div class="sub-panel-title">📊 Phổ điểm &amp; Thống kê nhanh</div>
+        <div class="sub-panel-controls">
+          <select id="anaScope" onchange="renderAnalytics()"></select>
+          <select id="anaMetric" onchange="renderAnalytics()">
+            <option value="tbm">TBM</option>
+            <option value="toan" selected>Toán</option>
+            <option value="van">Ngữ văn</option>
+            <option value="anh">Tiếng Anh</option>
+            <option value="ly">Vật lí</option>
+            <option value="hoa">Hóa học</option>
+            <option value="sinh">Sinh học</option>
+            <option value="su">Lịch sử</option>
+            <option value="dia">Địa lí</option>
+            <option value="a00">Tổ hợp A00</option>
+            <option value="a01">Tổ hợp A01</option>
+            <option value="b00">Tổ hợp B00</option>
+            <option value="c00">Tổ hợp C00</option>
+            <option value="d01">Tổ hợp D01</option>
+            <option value="d07">Tổ hợp D07</option>
+          </select>
+        </div>
+      </div>
+      <div id="anaStatsGrid" class="mini-stat-grid"></div>
+      <div class="histogram-wrap">
+        <div id="anaHistogram" class="histogram"></div>
+        <div id="anaHistLabels" class="hist-labels"></div>
+      </div>
+      <div id="anaNote" style="font-size:.74rem; color:#64748b; margin-top:8px;"></div>
+    </div>
+
+    <!-- Collapsible Exam Comparison Panel -->
+    <div id="comparePanel" class="sub-panel" style="display:none;">
+      <div class="sub-panel-header">
+        <div class="sub-panel-title">📈 So sánh tiến bộ giữa 2 kỳ thi (0 Quota)</div>
+        <div class="sub-panel-controls">
+          <select id="cmpPeriodA"></select>
+          <span style="font-weight:800; color:#64748b;">→</span>
+          <select id="cmpPeriodB"></select>
+          <button type="button" class="btn-tool active" style="padding:6px 12px; font-size:.8rem;" onclick="runPeriodComparison()">
+            ⚡ So sánh ngay
+          </button>
+        </div>
+      </div>
+      <div style="font-size:.78rem; color:#475569; margin-bottom:10px;">
+        Dữ liệu tự động lấy từ <strong>bộ nhớ máy (Cache)</strong>, <strong>Bản sao lưu Server</strong> hoặc phiên đang mở. Mẹo: chọn kỳ A (cũ) và kỳ B (mới) đều đã có dữ liệu để xem điểm TB tăng/giảm, Top 10 tiến bộ vượt bậc và tra cứu từng học sinh!
+      </div>
+      <div id="compareOutput">
+        <div style="font-size:.82rem; color:#64748b; padding:14px; text-align:center; background:white; border:1px dashed #cbd5e1; border-radius:8px;">
+          Chọn 2 kỳ thi rồi bấm <strong>⚡ So sánh ngay</strong> để phân tích.
+        </div>
+      </div>
+    </div>
 
     <!-- Hall of Fame Card (Bảng Vàng Vinh Danh) -->
     <div id="hallOfFameCard" class="hof-card" style="display:none">
@@ -705,9 +1015,19 @@
           <button type="button" class="hof-tab-btn" id="hofBtn_k10" onclick="switchHofScope('k10')">📗 Khối 10</button>
           <div style="display:inline-flex; align-items:center; gap:6px;">
             <button type="button" class="hof-tab-btn" id="hofBtn_lop" onclick="switchHofScope('lop')">🏫 Top Lớp</button>
-            <select id="hofClassSelect" onchange="switchHofClass(this.value)" style="display:none; padding:5px 8px; border-radius:6px; font-size:.78rem; background:#1e293b; color:#f8fafc; border:1px solid #475569; cursor:pointer;">
+            <select id="hofClassSelect" onchange="switchHofClass(this.value)" style="display:none; padding:5px 8px; border-radius:6px; font-size:.78rem; background:#1e293b; color:#f8fafc; border:1px solid #475569; cursor:pointer; flex:0 0 auto; min-width:auto;">
             </select>
           </div>
+          <select id="hofMetricSelect" class="hof-metric-select" onchange="switchHofMetric(this.value)" title="Chọn tiêu chí vinh danh">
+            <option value="tong">Tổng điểm</option>
+            <option value="tbm">TBM</option>
+            <option value="a00">Khối A00</option>
+            <option value="a01">Khối A01</option>
+            <option value="b00">Khối B00</option>
+            <option value="c00">Khối C00</option>
+            <option value="d01">Khối D01</option>
+            <option value="d07">Khối D07</option>
+          </select>
         </div>
       </div>
 
@@ -726,8 +1046,40 @@
     <!-- Table preview -->
     <div style="border-top: 1px solid var(--border); padding-top: 18px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-        <h3 style="font-size: .95rem; font-weight: 700; color: var(--text);">👀 Phân loại theo lớp &amp; Xem trước bảng điểm</h3>
-        <input type="text" id="previewSearch" placeholder="🔍 Tìm SBD, Tên, Lớp..." oninput="filterPreviewTable()" style="padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: .82rem; width: 220px;" />
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3 style="font-size: .95rem; font-weight: 700; color: var(--text);">👀 Phân loại theo lớp &amp; Xem trước bảng điểm</h3>
+          <span id="previewCountPill" class="filter-count-pill" style="display:none;"></span>
+        </div>
+        <div class="table-controls">
+          <label for="previewSort" style="font-size:.78rem; font-weight:600; color:var(--muted);">Xếp theo:</label>
+          <select id="previewSort" onchange="filterPreviewTable()">
+            <option value="tong">Tổng điểm ↓</option>
+            <option value="tbm">TBM ↓</option>
+            <option value="a00">Tổ hợp A00 ↓</option>
+            <option value="a01">Tổ hợp A01 ↓</option>
+            <option value="b00">Tổ hợp B00 ↓</option>
+            <option value="c00">Tổ hợp C00 ↓</option>
+            <option value="d01">Tổ hợp D01 ↓</option>
+            <option value="d07">Tổ hợp D07 ↓</option>
+            <option value="toan">Toán ↓</option>
+            <option value="van">Ngữ văn ↓</option>
+            <option value="anh">Tiếng Anh ↓</option>
+            <option value="ly">Vật lí ↓</option>
+            <option value="hoa">Hóa học ↓</option>
+            <option value="sinh">Sinh học ↓</option>
+            <option value="su">Lịch sử ↓</option>
+            <option value="dia">Địa lí ↓</option>
+            <option value="name">Tên A → Z</option>
+            <option value="sbd">SBD tăng dần</option>
+          </select>
+          <div class="search-wrap">
+            <input type="text" id="previewSearch" placeholder="🔍 Tìm SBD, Tên, Lớp..." oninput="filterPreviewTable()" />
+            <button type="button" id="previewSearchClear" class="search-clear" onclick="clearPreviewSearch()" title="Xoá tìm kiếm">✕</button>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:.74rem; color:#64748b; margin-bottom:6px;">
+        💡 Mẹo: Nhấn vào <strong>Họ tên</strong> hoặc <strong>SBD</strong> của bất kỳ học sinh nào để mở <strong>Phiếu điểm cá nhân</strong> (sao chép gửi Zalo / in phiếu).
       </div>
 
       <!-- Category Tabs (12A1..12A10, 11A.., 10A.., TB_mon_lop, etc.) -->
@@ -766,6 +1118,20 @@
   </div>
 
 </main>
+
+<!-- Student Report Card Modal -->
+<div id="studentModal" class="modal-backdrop" onclick="if(event.target===this)closeStudentModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <div id="smName" style="font-size:1.2rem; font-weight:800;">Họ và tên</div>
+        <div id="smMeta" style="font-size:.82rem; color:#dbeafe; margin-top:4px;"></div>
+      </div>
+      <button type="button" class="no-print" onclick="closeStudentModal()" style="background:rgba(255,255,255,.15); border:none; color:white; width:32px; height:32px; border-radius:8px; font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="modal-body" id="smBody"></div>
+  </div>
+</div>
 
 <footer>
   <div style="margin-bottom: 6px; font-weight: 600;">
@@ -831,7 +1197,8 @@ async function syncConfigFromWeb(showAlert = false) {
 
     updateFSBase();
     if (showAlert) {
-      alert(`✅ Đã đồng bộ Database ID mới nhất từ web trường:\n${FB.databaseId}`);
+      await syncPeriodsFromFirestore(true);
+      alert(`✅ Đã đồng bộ cấu hình mới nhất từ web trường:\nDB: ${FB.databaseId}\nSố đợt thi: ${PERIOD_CATALOG.length}`);
     }
   } catch(e) {
     if (showAlert) alert("Chưa thể quét tự động (dùng cấu hình lưu sẵn): " + e.message);
@@ -3526,23 +3893,231 @@ window.handleSBDFile = function(e) {
   reader.readAsText(file, "utf-8");
 };
 
-/* ── Định nghĩa Danh mục Kỳ thi THPT Lê Quý Đôn ── */
-const PERIOD_NAMES = {
-  "GiuaHKI_2026_2027": "Giữa Kì 1 (2026 - 2027)",
-  "CuoiHKI_2026_2027": "Cuối Kì 1 (2026 - 2027)",
-  "GiuaHKII_2026_2027": "Giữa Kì 2 (2026 - 2027)",
-  "CuoiHKII_2026_2027": "Cuối Kì 2 (2026 - 2027)",
-};
+/* ── HTML escape helper ── */
+function escHtml(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/* ── Định nghĩa Danh mục Kỳ thi THPT Lê Quý Đôn (đồng bộ động từ exam_periods/all_periods) ── */
+const DEFAULT_PERIODS = [
+  { id: "GiuaHKI_2026_2027",        name: "Giữa Kì 1",                schoolYear: "2026 - 2027", order: 1 },
+  { id: "CuoiHKI_2026_2027",        name: "Cuối Kì 1",                schoolYear: "2026 - 2027", order: 2 },
+  { id: "GiuaHKII_2026_2027",       name: "Giữa Kì 2",                schoolYear: "2026 - 2027", order: 3 },
+  { id: "CuoiHKII_2026_2027",       name: "Cuối Kì 2",                schoolYear: "2026 - 2027", order: 4 },
+  { id: "ThiThTtNghipLn1_20262027", name: "Thi Thử Tốt Nghiệp Lần 1", schoolYear: "2026 - 2027", order: 5 },
+  { id: "ThiThTtNghipLn2_20262027", name: "Thi Thử Tốt Nghiệp Lần 2", schoolYear: "2026 - 2027", order: 6 },
+  { id: "ThiThTtNghipLn3_20262027", name: "Thi Thử Tốt Nghiệp Lần 3", schoolYear: "2026 - 2027", order: 7 },
+];
+
+let PERIOD_CATALOG = [...DEFAULT_PERIODS];
+const PERIOD_NAMES = {};
+let _latestPeriodId = "ThiThTtNghipLn3_20262027";
+let _periodVersions = {};
+let _shardedGrades = {};
+let _serverBackupAvailability = {}; // periodId -> true/false
+let _currentPeriodLoaded = "";
+let _activeSubPanel = null;
+let _lastComparisonCache = null;
+
+function rebuildPeriodNames() {
+  Object.keys(PERIOD_NAMES).forEach(k => delete PERIOD_NAMES[k]);
+  PERIOD_CATALOG.forEach(p => {
+    const sy = p.schoolYear ? ` (${p.schoolYear})` : "";
+    PERIOD_NAMES[p.id] = p.name.includes("(") ? p.name : `${p.name}${sy}`;
+  });
+}
+rebuildPeriodNames();
 
 function getPeriodName(periodId) {
   return PERIOD_NAMES[periodId] || periodId || "Kỳ thi";
 }
 
+function getPeriodShortName(periodId) {
+  const p = PERIOD_CATALOG.find(x => x.id === periodId);
+  return p ? p.name : (PERIOD_NAMES[periodId] || periodId || "Kỳ thi");
+}
+
+function loadPeriodsMetaFromStorage() {
+  try {
+    const raw = localStorage.getItem("lqd_periods_meta");
+    if (!raw) return null;
+    const meta = JSON.parse(raw);
+    if (Array.isArray(meta.list) && meta.list.length > 0) {
+      PERIOD_CATALOG = [...meta.list].sort((a, b) => (a.order || 0) - (b.order || 0));
+      rebuildPeriodNames();
+    }
+    if (meta.activePeriodId) _latestPeriodId = meta.activePeriodId;
+    if (meta.periodVersions && typeof meta.periodVersions === "object") _periodVersions = meta.periodVersions;
+    if (meta.shardedGrades && typeof meta.shardedGrades === "object") _shardedGrades = meta.shardedGrades;
+    return meta;
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderPeriodOptions(preserveSelected = true) {
+  const sel = document.getElementById("selPeriod");
+  if (!sel) return;
+  const prevVal = preserveSelected ? sel.value : "";
+  const sorted = [...PERIOD_CATALOG].sort((a, b) => (a.order || 0) - (b.order || 0));
+  sel.innerHTML = "";
+  sorted.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = getPeriodName(p.id);
+    sel.appendChild(opt);
+  });
+  if (prevVal && sorted.some(p => p.id === prevVal)) {
+    sel.value = prevVal;
+  } else if (_latestPeriodId && sorted.some(p => p.id === _latestPeriodId)) {
+    sel.value = _latestPeriodId;
+  } else if (sorted.length) {
+    sel.value = sorted[sorted.length - 1].id;
+  }
+  populateCompareSelectors();
+  updatePeriodDisplay();
+}
+
+function ensurePeriodInCatalog(periodId, periodName) {
+  if (!periodId) return;
+  if (!PERIOD_CATALOG.some(p => p.id === periodId)) {
+    PERIOD_CATALOG.push({
+      id: periodId,
+      name: periodName || periodId,
+      schoolYear: "",
+      order: PERIOD_CATALOG.length + 1,
+    });
+    rebuildPeriodNames();
+    renderPeriodOptions(true);
+  }
+}
+
+window.selectLatestPeriod = function() {
+  const sel = document.getElementById("selPeriod");
+  if (sel && _latestPeriodId && PERIOD_CATALOG.some(p => p.id === _latestPeriodId)) {
+    sel.value = _latestPeriodId;
+    updatePeriodDisplay();
+  }
+};
+
+window.selectPeriodById = function(periodId) {
+  const sel = document.getElementById("selPeriod");
+  if (sel && PERIOD_CATALOG.some(p => p.id === periodId)) {
+    sel.value = periodId;
+    updatePeriodDisplay();
+  }
+};
+
+/* Đồng bộ động danh sách đợt thi + periodVersions từ Firestore exam_periods/all_periods (1 read, cache 15 phút) */
+window.syncPeriodsFromFirestore = async function(force = false) {
+  const statusEl = document.getElementById("periodSyncStatus");
+  const existingMeta = loadPeriodsMetaFromStorage();
+  const now = Date.now();
+  if (!force && existingMeta && existingMeta.syncedAt && (now - existingMeta.syncedAt) < 15 * 60 * 1000) {
+    if (statusEl) {
+      statusEl.textContent = `✅ Danh sách ${PERIOD_CATALOG.length} đợt thi (cache ${Math.max(1, Math.round((now - existingMeta.syncedAt)/60000))}p trước).`;
+    }
+    renderPeriodOptions(true);
+    return true;
+  }
+
+  if (statusEl) statusEl.textContent = "🔄 Đang đồng bộ danh sách đợt thi mới nhất từ trường...";
+  try {
+    const raw = await fsGetDoc("exam_periods", "all_periods");
+    if (!raw) {
+      if (statusEl) statusEl.textContent = `ℹ️ Dùng danh sách ${PERIOD_CATALOG.length} đợt thi mặc định.`;
+      return false;
+    }
+    const d = decodeDoc(raw);
+    if (Array.isArray(d.list) && d.list.length > 0) {
+      PERIOD_CATALOG = d.list.filter(p => p && p.id && p.name).sort((a, b) => (a.order || 0) - (b.order || 0));
+      rebuildPeriodNames();
+    }
+    if (typeof d.activePeriodId === "string" && d.activePeriodId) {
+      _latestPeriodId = d.activePeriodId;
+    } else if (PERIOD_CATALOG.length > 0) {
+      _latestPeriodId = PERIOD_CATALOG[PERIOD_CATALOG.length - 1].id;
+    }
+    if (d.periodVersions && typeof d.periodVersions === "object") {
+      _periodVersions = d.periodVersions;
+    }
+    if (d.shardedGrades && typeof d.shardedGrades === "object") {
+      _shardedGrades = d.shardedGrades;
+    }
+    try {
+      localStorage.setItem("lqd_periods_meta", JSON.stringify({
+        list: PERIOD_CATALOG,
+        activePeriodId: _latestPeriodId,
+        periodVersions: _periodVersions,
+        shardedGrades: _shardedGrades,
+        syncedAt: now,
+      }));
+    } catch (e) {}
+
+    renderPeriodOptions(true);
+    if (statusEl) {
+      statusEl.textContent = `✅ Đã đồng bộ ${PERIOD_CATALOG.length} đợt thi trực tiếp từ máy chủ trường!`;
+    }
+    if (force) {
+      log(`✅ Đã đồng bộ ${PERIOD_CATALOG.length} đợt thi từ Firestore (mới nhất: ${getPeriodName(_latestPeriodId)}).`, "log-ok");
+    }
+    probeServerBackups();
+    return true;
+  } catch (e) {
+    const isQuota = e?.code === "resource-exhausted" || String(e?.message || "").includes("RESOURCE_EXHAUSTED");
+    if (statusEl) {
+      statusEl.textContent = isQuota
+        ? `ℹ️ Firestore tạm hết quota — đang dùng danh sách ${PERIOD_CATALOG.length} đợt thi lưu sẵn.`
+        : `ℹ️ Không đồng bộ được đợt thi trực tiếp — đang dùng danh sách ${PERIOD_CATALOG.length} đợt thi lưu sẵn.`;
+    }
+    if (isQuota && force) {
+      document.getElementById("quotaBanner").style.display = "block";
+    }
+    return false;
+  }
+};
+
+/* Kiểm tra nhẹ (HEAD, không custom headers → CORS-safe) các file backup_*.json sẵn có trên server */
+async function probeServerBackups() {
+  const checks = PERIOD_CATALOG.map(async p => {
+    try {
+      const resp = await fetch(`./backup_${encodeURIComponent(p.id)}.json`, { method: "HEAD", cache: "no-cache" });
+      _serverBackupAvailability[p.id] = resp.ok;
+    } catch (e) {
+      // ignore local file:// CORS error
+    }
+  });
+  await Promise.allSettled(checks);
+  renderPeriodQuickChips();
+}
+
+function renderPeriodQuickChips() {
+  const wrap = document.getElementById("periodQuickChips");
+  if (!wrap) return;
+  const currentId = document.getElementById("selPeriod")?.value || "";
+  const chips = [];
+  PERIOD_CATALOG.forEach(p => {
+    const hasServer = !!_serverBackupAvailability[p.id];
+    const hasCache = !!readCacheEntry(p.id);
+    if (hasServer || hasCache) {
+      const tag = hasServer && hasCache ? "⚡💾" : (hasServer ? "⚡" : "💾");
+      const title = hasServer && hasCache
+        ? "Có sẵn cả sao lưu Server & Cache máy"
+        : (hasServer ? "Có sẵn sao lưu Server (0 Quota)" : "Đã lưu Cache trên máy này");
+      const cls = `period-chip ${p.id === currentId ? "active" : (hasServer ? "ready" : "cached")}`;
+      chips.push(`<button type="button" class="${cls}" title="${title}" onclick="selectPeriodById('${escHtml(p.id)}')">${tag} ${escHtml(p.name)}</button>`);
+    }
+  });
+  wrap.innerHTML = chips.length
+    ? `<span style="font-weight:600; color:#475569;">Có sẵn 0-Quota:</span> ${chips.join("")}`
+    : "";
+}
+
 function updatePeriodDisplay() {
   const periodSel = document.getElementById("selPeriod");
-  const periodId = periodSel ? periodSel.value : "GiuaHKI_2026_2027";
+  const periodId = periodSel ? periodSel.value : _latestPeriodId;
   const periodName = getPeriodName(periodId);
-  
+
   const serverBtnText = document.getElementById("btnServerBackupText");
   if (serverBtnText) {
     serverBtnText.textContent = `⚡ Nạp Sao Lưu Server (${periodName})`;
@@ -3551,7 +4126,21 @@ function updatePeriodDisplay() {
   if (quotaLabel) {
     quotaLabel.textContent = periodName;
   }
+  const dlBtn = document.getElementById("btnDownload");
+  if (dlBtn) {
+    dlBtn.textContent = `⬇️ Tải xuống Bang_diem_LQD_${periodId}.xlsx`;
+  }
+  const latestBadge = document.getElementById("periodLatestBadge");
+  const pickLatestBtn = document.getElementById("btnPickLatest");
+  if (periodId === _latestPeriodId) {
+    if (latestBadge) latestBadge.style.display = "inline-flex";
+    if (pickLatestBtn) pickLatestBtn.style.display = "none";
+  } else {
+    if (latestBadge) latestBadge.style.display = "none";
+    if (pickLatestBtn) pickLatestBtn.style.display = "inline-flex";
+  }
   checkCache(periodId);
+  renderPeriodQuickChips();
 }
 
 /* ── Quản lý Sao Lưu & Phòng Ngừa Hết Quota (Backup Management) ── */
@@ -3710,6 +4299,7 @@ window.loadFromServerBackup = async function(isAutoFallback = false) {
                 `Bạn có muốn chuyển sang xem bảng điểm của [${filePeriodName}] không?`
               );
               if (userWantsSwitch) {
+                ensurePeriodInCatalog(filePeriod, testJson[0]?.periodName);
                 document.getElementById("selPeriod").value = filePeriod;
                 updatePeriodDisplay();
                 rawJson = testJson;
@@ -3789,37 +4379,92 @@ window.loadFromServerBackup = async function(isAutoFallback = false) {
   }
 };
 
-/* ── Lưu và Tải Cache trình duyệt ── */
+/* ── Lưu và Tải Cache trình duyệt (hỗ trợ kiểm tra phiên bản periodVersions giống web mới) ── */
+function readCacheEntry(periodId) {
+  try {
+    const raw = localStorage.getItem(`lqd_cache_${periodId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return { records: parsed, version: null, savedAt: null };
+    }
+    if (parsed && Array.isArray(parsed.records)) {
+      return { records: parsed.records, version: parsed.version || null, savedAt: parsed.savedAt || null };
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
 function saveToCache(periodId, records) {
   if (!records || records.length === 0) return;
   try {
-    localStorage.setItem(`lqd_cache_${periodId}`, JSON.stringify(records));
+    const clean = records.filter(r => r.sbd !== "12026218");
+    const entry = {
+      version: _periodVersions[periodId] || null,
+      savedAt: Date.now(),
+      records: clean,
+    };
+    localStorage.setItem(`lqd_cache_${periodId}`, JSON.stringify(entry));
     checkCache(periodId);
-  } catch(e) {}
+    renderPeriodQuickChips();
+  } catch(e) {
+    if (e?.name === "QuotaExceededError") {
+      log("⚠️ Bộ nhớ trình duyệt (localStorage) đã đầy — hãy xoá bớt cache kỳ cũ hoặc tải file .json.", "log-warn");
+    }
+  }
 }
 
 function checkCache(periodId) {
   try {
-    const saved = localStorage.getItem(`lqd_cache_${periodId}`);
+    const entry = readCacheEntry(periodId);
     const btn = document.getElementById("btnLoadCache");
-    if (saved && btn) {
-      const data = JSON.parse(saved);
+    const clr = document.getElementById("btnClearCache");
+    const staleBadge = document.getElementById("periodStaleBadge");
+    const serverVer = _periodVersions[periodId] || null;
+    if (entry && btn) {
       const periodName = getPeriodName(periodId);
+      const isStale = !!(serverVer && entry.version && entry.version !== serverVer);
       btn.style.display = "inline-block";
-      btn.textContent = `💾 Xem lại ${data.length} điểm ${periodName} đã lưu`;
-    } else if (btn) {
-      btn.style.display = "none";
+      btn.textContent = isStale
+        ? `⚠️ Xem ${entry.records.length} điểm ${periodName} (cache cũ)`
+        : `💾 Xem lại ${entry.records.length} điểm ${periodName} đã lưu`;
+      btn.style.background = isStale ? "#fef3c7" : "#dcfce7";
+      btn.style.color = isStale ? "#92400e" : "#15803d";
+      if (clr) clr.style.display = "inline-block";
+      if (staleBadge) staleBadge.style.display = isStale ? "inline-flex" : "none";
+    } else {
+      if (btn) btn.style.display = "none";
+      if (clr) clr.style.display = "none";
+      if (staleBadge) staleBadge.style.display = "none";
     }
   } catch(e) {}
 }
+
+window.clearCurrentCache = function() {
+  const periodId = document.getElementById("selPeriod").value;
+  const periodName = getPeriodName(periodId);
+  if (!confirm(`Xoá bộ nhớ cache đã lưu trên máy cho kỳ [${periodName}]?`)) return;
+  try {
+    localStorage.removeItem(`lqd_cache_${periodId}`);
+    checkCache(periodId);
+    renderPeriodQuickChips();
+    log(`🗑️ Đã xoá cache kỳ ${periodName}.`, "log-info");
+  } catch(e) {}
+};
 
 window.loadFromCache = function() {
   const periodId = document.getElementById("selPeriod").value;
   const periodName = getPeriodName(periodId);
   try {
-    const saved = localStorage.getItem(`lqd_cache_${periodId}`);
-    if (!saved) return alert(`Chưa có dữ liệu lưu trong máy cho kỳ: [${periodName}].`);
-    const records = JSON.parse(saved).filter(r => r.sbd !== "12026218");
+    const entry = readCacheEntry(periodId);
+    if (!entry) return alert(`Chưa có dữ liệu lưu trong máy cho kỳ: [${periodName}].`);
+    const serverVer = _periodVersions[periodId] || null;
+    if (serverVer && entry.version && entry.version !== serverVer) {
+      log(`⚠️ Lưu ý: dữ liệu trên server của kỳ ${periodName} đã được cập nhật mới hơn bản cache này.`, "log-warn");
+    }
+    const records = entry.records.filter(r => r.sbd !== "12026218");
     const rawSBD = document.getElementById("txtSBD").value;
     let sbdList = parseSBDs(rawSBD);
     if (sbdList.length === 0) {
@@ -3830,6 +4475,7 @@ window.loadFromCache = function() {
     const matched = new Set(records.map(r => r.sbd));
 
     _currentRecords = records;
+    _currentPeriodLoaded = periodId;
     const xlsxArr = buildXLSX(records, sbdList, matched);
     _xlsxBlob = new Blob([xlsxArr], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -3881,13 +4527,28 @@ function processRecords(records) {
 
   const students = valid.map(r => {
     const row = r.row || [];
-    let nameIdx = 1, dobIdx = -1, sbdIdx = 3, clsIdx = 4;
-    let toanIdx = 5, vanIdx = 6, anhIdx = 7, lyIdx = 8, hoaIdx = 9, sinhIdx = 10, suIdx = 11, diaIdx = 12;
-    let tongIdx = 13, tbmIdx = 15;
+    const hasHeaders = Array.isArray(r.headerRow) && r.headerRow.length > 0;
+    // Nếu có headerRow thì mặc định -1 (chỉ đọc cột thực sự tồn tại trong header, tránh đọc nhầm Tin/GDKT&PL thành Lý/Hoá trên đề Thi Thử TN!)
+    let nameIdx = hasHeaders ? -1 : 1;
+    let dobIdx  = -1;
+    let sbdIdx  = hasHeaders ? -1 : 3;
+    let clsIdx  = hasHeaders ? -1 : 4;
+    let toanIdx = hasHeaders ? -1 : 5;
+    let vanIdx  = hasHeaders ? -1 : 6;
+    let anhIdx  = hasHeaders ? -1 : 7;
+    let lyIdx   = hasHeaders ? -1 : 8;
+    let hoaIdx  = hasHeaders ? -1 : 9;
+    let sinhIdx = hasHeaders ? -1 : 10;
+    let suIdx   = hasHeaders ? -1 : 11;
+    let diaIdx  = hasHeaders ? -1 : 12;
+    let tinIdx  = -1;
+    let gdcdIdx = -1;
+    let tongIdx = hasHeaders ? -1 : 13;
+    let tbmIdx  = hasHeaders ? -1 : 15;
 
-    if (r.headerRow && r.headerRow.length) {
+    if (hasHeaders) {
       r.headerRow.forEach((h, i) => {
-        const lh = String(h || "").toLowerCase().trim();
+        const lh = String(h || "").toLowerCase().normalize("NFC").trim();
         if (lh.includes("họ và tên") || lh.includes("họ tên") || lh.includes("hoten") || lh === "tên" || lh === "ten") {
           nameIdx = i;
         } else if (lh.includes("ngày sinh") || lh.includes("ngaysinh") || lh.includes("ngày_sinh") || lh === "ns" || lh === "dob") {
@@ -3912,6 +4573,10 @@ function processRecords(records) {
           suIdx = i;
         } else if (lh === "địa" || lh === "dia" || lh === "địa lý" || lh === "địa lí" || lh === "dia ly" || lh === "dia li" || lh.includes("địa lý") || lh.includes("địa lí")) {
           diaIdx = i;
+        } else if (lh === "tin" || lh === "tin học" || lh === "tin hoc" || lh === "môn tin") {
+          tinIdx = i;
+        } else if (lh === "gdcd" || lh === "gdkt&pl" || lh === "gdkt & pl" || lh.includes("kinh tế pháp luật") || lh.includes("kinh tế và pháp luật")) {
+          gdcdIdx = i;
         } else if (lh === "tổng điểm" || lh === "tong diem" || lh === "tổng" || lh === "tong" || lh.includes("tổng")) {
           tongIdx = i;
         } else if (lh === "tbm" || lh === "tb" || lh.includes("trung bình")) {
@@ -3921,7 +4586,7 @@ function processRecords(records) {
     }
 
     const stt = row[0] || "";
-    let name = String(row[nameIdx] || "").trim();
+    let name = nameIdx >= 0 ? String(row[nameIdx] || "").trim() : "";
     if (!name && typeof row[1] === "string" && /[a-zA-ZÀ-ỹ]/.test(row[1])) name = row[1].trim();
 
     let dob = dobIdx >= 0 ? String(row[dobIdx] || "").trim() : "";
@@ -3932,26 +4597,29 @@ function processRecords(records) {
       else if (!isNaN(parseFloat(dob))) dob = "";
     }
 
-    const sbd = normSBD(row[sbdIdx] || r.sbd);
-    let cls = String(row[clsIdx] || "").trim();
+    const sbd = normSBD((sbdIdx >= 0 ? row[sbdIdx] : "") || r.sbd);
+    let cls = clsIdx >= 0 ? String(row[clsIdx] || "").trim() : "";
     if (!cls || !/^\d{1,2}[A-Za-z]/.test(cls)) {
       const clsCell = row.find(c => typeof c === "string" && /^\d{1,2}[A-Za-z]\d*$/.test(c.trim()));
       if (clsCell) cls = clsCell.trim();
     }
-    if (!cls) cls = `Khối ${r.grade || "12"}`;
+    const inferredGrade = inferGrade(sbd, cls, r.grade);
+    if (!cls) cls = `Khối ${inferredGrade}`;
 
-    const toan = getF(row[toanIdx]);
-    const van  = getF(row[vanIdx]);
-    const anh  = getF(row[anhIdx]);
-    const ly   = getF(row[lyIdx]);
-    const hoa  = getF(row[hoaIdx]);
-    const sinh = getF(row[sinhIdx]);
-    const su   = getF(row[suIdx]);
-    const dia  = getF(row[diaIdx]);
+    const toan = toanIdx >= 0 ? getF(row[toanIdx]) : null;
+    const van  = vanIdx  >= 0 ? getF(row[vanIdx])  : null;
+    const anh  = anhIdx  >= 0 ? getF(row[anhIdx])  : null;
+    const ly   = lyIdx   >= 0 ? getF(row[lyIdx])   : null;
+    const hoa  = hoaIdx  >= 0 ? getF(row[hoaIdx])  : null;
+    const sinh = sinhIdx >= 0 ? getF(row[sinhIdx]) : null;
+    const su   = suIdx   >= 0 ? getF(row[suIdx])   : null;
+    const dia  = diaIdx  >= 0 ? getF(row[diaIdx])  : null;
+    const tin  = tinIdx  >= 0 ? getF(row[tinIdx])  : null;
+    const gdcd = gdcdIdx >= 0 ? getF(row[gdcdIdx]) : null;
 
-    const validScores = [toan, van, anh, ly, hoa, sinh, su, dia].filter(v => v !== null);
-    const rawTong = getF(row[tongIdx]);
-    const rawTbm = getF(row[tbmIdx]);
+    const validScores = [toan, van, anh, ly, hoa, sinh, su, dia, tin, gdcd].filter(v => v !== null);
+    const rawTong = tongIdx >= 0 ? getF(row[tongIdx]) : null;
+    const rawTbm  = tbmIdx  >= 0 ? getF(row[tbmIdx])  : null;
 
     const tong = rawTong !== null ? rawTong : (validScores.length ? Math.round(validScores.reduce((a,b)=>a+b, 0)*100)/100 : null);
     const tbm = rawTbm !== null ? rawTbm : (validScores.length ? Math.round((validScores.reduce((a,b)=>a+b, 0)/validScores.length)*100)/100 : null);
@@ -3964,10 +4632,10 @@ function processRecords(records) {
     const d07 = (toan !== null && hoa !== null && anh !== null) ? Math.round((toan + hoa + anh)*100)/100 : null;
 
     return {
-      period: r.periodId,
-      grade: r.grade || (sbd.startsWith("10") ? "10" : (sbd.startsWith("11") ? "11" : "12")),
+      period: r.periodId || r.period || document.getElementById("selPeriod")?.value || "",
+      grade: inferredGrade,
       stt, name, dob, sbd, cls,
-      toan, van, anh, ly, hoa, sinh, su, dia,
+      toan, van, anh, ly, hoa, sinh, su, dia, tin, gdcd,
       tong, tbm,
       a00, a01, b00, c00, d01, d07
     };
@@ -4079,10 +4747,20 @@ function processRecords(records) {
 /* ── Hiển thị bảng xem trước (Live Preview Table) với Category Tabs ── */
 
 /* ══════════════════════════════════════════════════════════════
-   LOGIC BẢNG VÀNG VINH DANH (HALL OF FAME)
+   LOGIC BẢNG VÀNG VINH DANH (HALL OF FAME) — hỗ trợ cả Tổng điểm, TBM & 6 Tổ hợp
    ══════════════════════════════════════════════════════════════ */
 let _hofScope = "truong";
 let _hofClass = "";
+let _hofMetric = "tong";
+
+const METRIC_LABELS = {
+  tong: "Tổng điểm", tbm: "TBM",
+  a00: "Tổ hợp A00", a01: "Tổ hợp A01", b00: "Tổ hợp B00",
+  c00: "Tổ hợp C00", d01: "Tổ hợp D01", d07: "Tổ hợp D07",
+  toan: "Toán", van: "Ngữ văn", anh: "Tiếng Anh",
+  ly: "Vật lí", hoa: "Hóa học", sinh: "Sinh học",
+  su: "Lịch sử", dia: "Địa lí", tin: "Tin học", gdcd: "GDKT&PL",
+};
 
 function switchHofScope(scope) {
   _hofScope = scope;
@@ -4109,6 +4787,11 @@ function switchHofClass(cls) {
   switchHofScope("lop");
 }
 
+function switchHofMetric(metric) {
+  _hofMetric = metric || "tong";
+  renderHallOfFame();
+}
+
 function renderHallOfFame() {
   const card = document.getElementById("hallOfFameCard");
   const podium = document.getElementById("hofPodium");
@@ -4122,59 +4805,73 @@ function renderHallOfFame() {
   }
   if (card) card.style.display = "block";
 
-  // Populate class select options if empty
+  // Luôn đồng bộ lại danh sách lớp theo dataset hiện tại (tránh bị kẹt danh sách cũ)
   const clsSel = document.getElementById("hofClassSelect");
-  if (clsSel && clsSel.options.length === 0) {
+  if (clsSel) {
     const classes = Array.from(_processedData.classMap.keys()).sort((a, b) => {
       const na = parseInt(a.replace(/\D/g, "") || "0", 10);
       const nb = parseInt(b.replace(/\D/g, "") || "0", 10);
       return na !== nb ? na - nb : a.localeCompare(b);
     });
-    classes.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = `Lớp ${c}`;
-      clsSel.appendChild(opt);
-    });
+    const prev = _hofClass || clsSel.value;
+    clsSel.innerHTML = classes.map(c => `<option value="${escHtml(c)}">Lớp ${escHtml(c)}</option>`).join("");
+    if (prev && classes.includes(prev)) {
+      clsSel.value = prev;
+      _hofClass = prev;
+    } else if (classes.length) {
+      clsSel.value = classes[0];
+      _hofClass = classes[0];
+    }
   }
 
+  const metricLabel = METRIC_LABELS[_hofMetric] || "Tổng điểm";
   let list = [];
   let scopeTitle = "";
 
   if (_hofScope === "truong") {
     list = [..._processedData.students];
-    scopeTitle = "Bảng vàng vinh danh Top 10 thí sinh điểm cao nhất toàn trường";
+    scopeTitle = `Top 10 thí sinh ${metricLabel} cao nhất toàn trường`;
   } else if (_hofScope === "k12") {
     list = _processedData.students.filter(s => s.grade === "12");
-    scopeTitle = "Bảng vàng vinh danh Top 10 thí sinh xuất sắc nhất Khối 12";
+    scopeTitle = `Top 10 thí sinh ${metricLabel} xuất sắc nhất Khối 12`;
   } else if (_hofScope === "k11") {
     list = _processedData.students.filter(s => s.grade === "11");
-    scopeTitle = "Bảng vàng vinh danh Top 10 thí sinh xuất sắc nhất Khối 11";
+    scopeTitle = `Top 10 thí sinh ${metricLabel} xuất sắc nhất Khối 11`;
   } else if (_hofScope === "k10") {
     list = _processedData.students.filter(s => s.grade === "10");
-    scopeTitle = "Bảng vàng vinh danh Top 10 thí sinh xuất sắc nhất Khối 10";
+    scopeTitle = `Top 10 thí sinh ${metricLabel} xuất sắc nhất Khối 10`;
   } else if (_hofScope === "lop") {
-    const c = _hofClass || (clsSel.value || Array.from(_processedData.classMap.keys())[0]);
+    const c = _hofClass || (clsSel?.value || Array.from(_processedData.classMap.keys())[0]);
     if (c && clsSel) clsSel.value = c;
     list = _processedData.classMap.get(c) || [];
-    scopeTitle = `Bảng vàng vinh danh Top 10 học sinh xuất sắc nhất Lớp ${c}`;
+    scopeTitle = `Top 10 học sinh ${metricLabel} xuất sắc nhất Lớp ${c}`;
   }
 
   if (sub) sub.textContent = scopeTitle;
 
-  // Sắp xếp tổng điểm giảm dần
-  const sorted = [...list].filter(s => s.tong !== null).sort((a, b) => (b.tong ?? -999) - (a.tong ?? -999));
+  const getMetricVal = (s) => s[_hofMetric] != null ? Number(s[_hofMetric]) : null;
+  const sorted = [...list].filter(s => getMetricVal(s) !== null).sort((a, b) => getMetricVal(b) - getMetricVal(a));
 
   if (!sorted.length) {
-    if (podium) podium.innerHTML = "<div style='color:#94a3b8; font-size:.85rem; padding:20px;'>Chưa có đủ dữ liệu điểm cho nhóm này.</div>";
+    if (podium) podium.innerHTML = `<div style='color:#94a3b8; font-size:.85rem; padding:20px;'>Chưa có đủ dữ liệu điểm ${escHtml(metricLabel)} cho nhóm này.</div>`;
     if (ranksWrap) ranksWrap.style.display = "none";
     return;
   }
 
-  // Top 3 for Podium
-  const top1 = sorted[0];
-  const top2 = sorted.length > 1 ? sorted[1] : null;
-  const top3 = sorted.length > 2 ? sorted[2] : null;
+  // Tính thứ hạng cạnh tranh chuẩn (1, 2, 2, 4) — Điều 3
+  const compRanks = [];
+  let prevV = null, prevR = 0;
+  sorted.forEach((s, idx) => {
+    const v = getMetricVal(s);
+    if (v === prevV) {
+      compRanks.push(prevR);
+    } else {
+      const r = idx + 1;
+      compRanks.push(r);
+      prevR = r;
+      prevV = v;
+    }
+  });
 
   function getBestCombos(s) {
     const combos = [
@@ -4189,48 +4886,53 @@ function renderHallOfFame() {
     return combos.slice(0, 2);
   }
 
-  function makePodiumBox(s, rankNum, tagClass, medal, rankTitle) {
+  function makePodiumBox(s, slotNum, compRank, tagClass, medal, titlePrefix) {
     if (!s) return "";
+    const mv = getMetricVal(s);
     const bestCombos = getBestCombos(s).map(c => `<span class="combo-badge">${c.name}: ${c.v.toFixed(2)}</span>`).join("");
+    const safeName = escHtml(s.name);
+    const safeCls = escHtml(s.cls);
+    const safeSbd = escHtml(s.sbd);
     return `
-      <div class="podium-box podium-${rankNum}" onclick="focusStudentRow('${s.sbd}', '${s.cls}')" title="Nhấn để xem chi tiết học sinh trong bảng">
+      <div class="podium-box podium-${slotNum}" onclick="focusStudentRow('${safeSbd}', '${safeCls}')" title="Nhấn để xem chi tiết học sinh trong bảng">
         <div class="podium-medal">${medal}</div>
-        <div class="podium-rank-tag ${tagClass}">${rankTitle}</div>
-        <div class="podium-name" title="${s.name}">${s.name}</div>
-        <div class="podium-meta">Lớp: <strong style="color:#f8fafc">${s.cls}</strong> · SBD: <code>${s.sbd}</code></div>
-        <div class="podium-score">${s.tong != null ? s.tong.toFixed(2) : "-"}<span style="font-size:1rem; font-weight:600; color:#fef08a"> đ</span></div>
-        <div class="podium-score-sub">TBM: <strong>${s.tbm != null ? s.tbm.toFixed(2) : "-"}</strong></div>
+        <div class="podium-rank-tag ${tagClass}">${titlePrefix} · #${compRank}</div>
+        <div class="podium-name" title="${safeName}">${safeName}</div>
+        <div class="podium-meta">Lớp: <strong style="color:#f8fafc">${safeCls}</strong> · SBD: <code>${safeSbd}</code></div>
+        <div class="podium-score">${mv != null ? mv.toFixed(2) : "-"}<span style="font-size:1rem; font-weight:600; color:#fef08a"> đ</span></div>
+        <div class="podium-score-sub">${_hofMetric === "tong" ? `TBM: <strong>${s.tbm != null ? s.tbm.toFixed(2) : "-"}</strong>` : `Tổng: <strong>${s.tong != null ? s.tong.toFixed(2) : "-"}</strong> · TBM: <strong>${s.tbm != null ? s.tbm.toFixed(2) : "-"}</strong>`}</div>
         <div class="podium-combos">${bestCombos}</div>
       </div>
     `;
   }
 
   let podiumHtml = "";
-  if (top2) podiumHtml += makePodiumBox(top2, 2, "tag-2", "🥈", "Á KHOA 1 · #2");
-  if (top1) podiumHtml += makePodiumBox(top1, 1, "tag-1", "👑 🥇", "THỦ KHOA · #1");
-  if (top3) podiumHtml += makePodiumBox(top3, 3, "tag-3", "🥉", "Á KHOA 2 · #3");
+  if (sorted.length > 1) podiumHtml += makePodiumBox(sorted[1], 2, compRanks[1], "tag-2", "🥈", compRanks[1] === 1 ? "ĐỒNG THỦ KHOA" : "Á KHOA 1");
+  if (sorted.length > 0) podiumHtml += makePodiumBox(sorted[0], 1, compRanks[0], "tag-1", "👑 🥇", "THỦ KHOA");
+  if (sorted.length > 2) podiumHtml += makePodiumBox(sorted[2], 3, compRanks[2], "tag-3", "🥉", compRanks[2] === 1 ? "ĐỒNG THỦ KHOA" : (compRanks[2] === 2 ? "ĐỒNG Á KHOA" : "Á KHOA 2"));
   if (podium) podium.innerHTML = podiumHtml;
 
-  // Top 4 - 10
+  // Top 4 - 10 (hiển thị đúng hạng cạnh tranh 1, 2, 2, 4)
   const top4_10 = sorted.slice(3, 10);
   if (top4_10.length > 0) {
     if (ranksWrap) ranksWrap.style.display = "block";
     if (grid) {
       grid.innerHTML = top4_10.map((s, idx) => {
-        const rank = idx + 4;
+        const rank = compRanks[idx + 3];
+        const mv = getMetricVal(s);
         const best = getBestCombos(s)[0];
         const comboTxt = best ? `<span class="combo-badge" style="margin-top:3px; display:inline-block">${best.name}: ${best.v.toFixed(2)}</span>` : "";
         return `
-          <div class="hof-item" onclick="focusStudentRow('${s.sbd}', '${s.cls}')" title="Nhấn để xem chi tiết trong bảng">
+          <div class="hof-item" onclick="focusStudentRow('${escHtml(s.sbd)}', '${escHtml(s.cls)}')" title="Nhấn để xem chi tiết trong bảng">
             <div class="hof-item-left">
               <div class="hof-item-rank">#${rank}</div>
               <div>
-                <div class="hof-item-name">${s.name}</div>
-                <div class="hof-item-meta">Lớp <strong>${s.cls}</strong> · SBD: ${s.sbd}</div>
+                <div class="hof-item-name">${escHtml(s.name)}</div>
+                <div class="hof-item-meta">Lớp <strong>${escHtml(s.cls)}</strong> · SBD: ${escHtml(s.sbd)}</div>
               </div>
             </div>
             <div class="hof-item-right">
-              <div class="hof-item-score">${s.tong != null ? s.tong.toFixed(2) : "-"} đ</div>
+              <div class="hof-item-score">${mv != null ? mv.toFixed(2) : "-"} đ</div>
               <div class="hof-item-tbm">TBM: ${s.tbm != null ? s.tbm.toFixed(2) : "-"}</div>
               ${comboTxt}
             </div>
@@ -4248,14 +4950,24 @@ function focusStudentRow(sbd, cls) {
     switchCategoryTab(cls);
   }
   const searchInput = document.getElementById("previewSearch");
-  if (searchInput) {
-    searchInput.value = sbd;
+  if (searchInput && searchInput.value) {
+    searchInput.value = "";
     filterPreviewTable();
+  } else if (_activeCategory === "tb_mon_lop") {
+    switchCategoryTab(cls);
   }
-  const tableWrap = document.querySelector(".table-container");
-  if (tableWrap) {
-    tableWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  requestAnimationFrame(() => {
+    const row = document.querySelector(`#previewBody tr[data-sbd="${CSS.escape(sbd)}"]`);
+    if (row) {
+      row.classList.remove("row-flash");
+      void row.offsetWidth;
+      row.classList.add("row-flash");
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      const tableWrap = document.querySelector(".table-container");
+      if (tableWrap) tableWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }
 
 function renderStatsAndTable(records, sbdList, matched) {
@@ -4277,8 +4989,12 @@ function renderStatsAndTable(records, sbdList, matched) {
     document.getElementById("missingSection").style.display = "none";
   }
 
-  // Khởi tạo Bảng Vàng Vinh Danh & Category Tabs
+  // Khởi tạo Bảng Vàng Vinh Danh, Phân tích phổ điểm, So sánh & Category Tabs
+  _currentPeriodLoaded = _currentRecords[0]?.periodId || _currentRecords[0]?.period || document.getElementById("selPeriod")?.value || "";
+  populateAnalyticsScope();
+  populateCompareSelectors();
   renderHallOfFame();
+  if (_activeSubPanel === "analytics") renderAnalytics();
   renderCategoryTabs();
   switchCategoryTab("all");
 }
@@ -4308,6 +5024,7 @@ function renderCategoryTabs() {
   tabDefs.forEach(t => {
     const btn = document.createElement("button");
     btn.type = "button";
+    btn.dataset.catKey = t.key;
     btn.className = `cat-tab ${t.key === _activeCategory ? "active" : ""}`;
     btn.textContent = t.label;
     btn.onclick = () => switchCategoryTab(t.key);
@@ -4323,8 +5040,9 @@ function switchCategoryTab(catKey) {
     if (clsSel) clsSel.value = catKey;
     if (_hofScope === "lop") renderHallOfFame();
   }
+  // So khớp chính xác theo data-cat-key (tránh lỗi 12A1 khớp nhầm 12A10!)
   document.querySelectorAll(".cat-tab").forEach(b => {
-    b.classList.toggle("active", b.textContent.startsWith(catKey) || (catKey === "all" && b.textContent.startsWith("Toàn bộ")) || (catKey === "tb_mon_lop" && b.textContent.includes("Thống kê")));
+    b.classList.toggle("active", b.dataset.catKey === catKey);
   });
 
   if (catKey === "tb_mon_lop") {
@@ -4333,6 +5051,12 @@ function switchCategoryTab(catKey) {
     renderStudentTable(catKey);
   }
 }
+
+window.clearPreviewSearch = function() {
+  const input = document.getElementById("previewSearch");
+  if (input) input.value = "";
+  filterPreviewTable();
+};
 
 function renderStudentTable(catKey) {
   const head = document.getElementById("previewHead");
@@ -4347,13 +5071,31 @@ function renderStudentTable(catKey) {
   }
 
   // Lọc theo search input nếu có
-  const q = (document.getElementById("previewSearch")?.value || "").toLowerCase().trim();
+  const searchEl = document.getElementById("previewSearch");
+  const q = (searchEl?.value || "").toLowerCase().trim();
+  const clearBtn = document.getElementById("previewSearchClear");
+  if (clearBtn) clearBtn.style.display = q ? "inline-block" : "none";
   if (q) {
     list = list.filter(s => s.sbd.includes(q) || s.name.toLowerCase().includes(q) || s.cls.toLowerCase().includes(q));
   }
 
-  // Sắp xếp tổng điểm giảm dần
-  const sorted = [...list].sort((a, b) => (b.tong ?? -999) - (a.tong ?? -999));
+  const countPill = document.getElementById("previewCountPill");
+  if (countPill) {
+    if (q) {
+      countPill.style.display = "inline-block";
+      countPill.textContent = `Đang lọc: ${list.length} học sinh`;
+    } else {
+      countPill.style.display = "none";
+    }
+  }
+
+  // Sắp xếp linh hoạt theo dropdown #previewSort
+  const sortKey = document.getElementById("previewSort")?.value || "tong";
+  const sorted = [...list].sort((a, b) => {
+    if (sortKey === "name") return String(a.name).localeCompare(String(b.name), "vi");
+    if (sortKey === "sbd") return String(a.sbd).localeCompare(String(b.sbd));
+    return (b[sortKey] ?? -999) - (a[sortKey] ?? -999);
+  });
 
   // Headers (37 cột chuẩn đầy đủ Hạng Lớp và Hạng Khối cho từng tổ hợp)
   const cols = [
@@ -4380,10 +5122,11 @@ function renderStudentTable(catKey) {
   // Render rows
   sorted.forEach(s => {
     const tr = document.createElement("tr");
+    tr.dataset.sbd = s.sbd;
     const fmt = (v) => v != null ? (typeof v === "number" ? v.toFixed(2).replace(/\.00$/, "") : v) : "";
     
     const rowVals = [
-      s.period, s.grade, s.stt, s.name, s.dob, s.sbd, s.cls,
+      getPeriodShortName(s.period), s.grade, s.stt, s.name, s.dob, s.sbd, s.cls,
       fmt(s.toan), fmt(s.van), fmt(s.anh), fmt(s.ly), fmt(s.hoa), fmt(s.sinh), fmt(s.su), fmt(s.dia),
       fmt(s.tong), s.h_tong_lop, s.h_tong_khoi, fmt(s.tbm),
       fmt(s.a00), fmt(s.a01), fmt(s.b00), fmt(s.c00), fmt(s.d01), fmt(s.d07),
@@ -4399,16 +5142,28 @@ function renderStudentTable(catKey) {
       const td = document.createElement("td");
       td.textContent = val;
 
+      if (idx === 0) {
+        td.title = getPeriodName(s.period);
+      }
+
       if (idx === 3) {
         td.style.textAlign = "left"; // Họ tên căn trái
+        const safeName = escHtml(s.name);
+        const safeSbd = escHtml(s.sbd);
+        const nameLink = `<span class="student-link" onclick="openStudentModal('${safeSbd}')" title="Nhấn xem Phiếu điểm cá nhân"><strong>${safeName}</strong></span>`;
         // Vinh danh Top 10: Trường & Khối hiện ở mọi tab; Top Lớp chỉ hiện khi đang xem tab lớp cụ thể
         if (s.h_tong_truong && Number(s.h_tong_truong) <= 10) {
-          td.innerHTML = `<strong>${s.name}</strong> <span class="badge-top-truong">🏆 Top ${s.h_tong_truong} Trường</span>`;
+          td.innerHTML = `${nameLink} <span class="badge-top-truong">🏆 Top ${s.h_tong_truong} Trường</span>`;
         } else if (s.h_tong_khoi && Number(s.h_tong_khoi) <= 10) {
-          td.innerHTML = `<strong>${s.name}</strong> <span class="badge-top-khoi">🎖️ Top ${s.h_tong_khoi} K${s.grade}</span>`;
+          td.innerHTML = `${nameLink} <span class="badge-top-khoi">🎖️ Top ${s.h_tong_khoi} K${s.grade}</span>`;
         } else if (catKey !== "all" && s.h_tong_lop && Number(s.h_tong_lop) <= 10) {
-          td.innerHTML = `<strong>${s.name}</strong> <span class="badge-top-lop">⭐ Top ${s.h_tong_lop} Lớp</span>`;
+          td.innerHTML = `${nameLink} <span class="badge-top-lop">⭐ Top ${s.h_tong_lop} Lớp</span>`;
+        } else {
+          td.innerHTML = `<span class="student-link" onclick="openStudentModal('${safeSbd}')" title="Nhấn xem Phiếu điểm cá nhân">${safeName}</span>`;
         }
+      } else if (idx === 5) {
+        td.style.textAlign = "center";
+        td.innerHTML = `<span class="student-link" style="font-family:monospace;font-weight:600;" onclick="openStudentModal('${escHtml(s.sbd)}')" title="Nhấn xem Phiếu điểm cá nhân">${escHtml(s.sbd)}</span>`;
       } else {
         td.style.textAlign = "center";
       }
@@ -4440,8 +5195,9 @@ function renderStudentTable(catKey) {
     const makeTBMRow = (label, list, isSingle) => {
       const tr = document.createElement("tr");
       tr.className = "tbm-row";
+      const displayLabel = isSingle ? (q ? "TBM (lọc)" : "TBM LỚP") : (q ? `${label} (lọc)` : label);
       const vals = [
-        "", "", "", isSingle ? "TBM LỚP" : label, "", "", isSingle ? catKey : label,
+        "", "", "", displayLabel, "", "", isSingle ? catKey : label,
         calcAvgFrom(list, s => s.toan), calcAvgFrom(list, s => s.van), calcAvgFrom(list, s => s.anh),
         calcAvgFrom(list, s => s.ly), calcAvgFrom(list, s => s.hoa), calcAvgFrom(list, s => s.sinh),
         calcAvgFrom(list, s => s.su), calcAvgFrom(list, s => s.dia),
@@ -4461,10 +5217,8 @@ function renderStudentTable(catKey) {
     };
 
     if (catKey !== "all") {
-      // Xem tab lớp cụ thể → 1 hàng TBM LỚP
       body.appendChild(makeTBMRow("", sorted, true));
     } else {
-      // Xem "Toàn bộ" → 3 hàng TOÀN KHỐI riêng biệt (Điều 6 - TUYỆT ĐỐI không gộp chung)
       ["12", "11", "10"].forEach(g => {
         const gList = sorted.filter(s => s.grade === g);
         if (gList.length > 0) {
@@ -4600,26 +5354,44 @@ function processOfflineFile(file) {
 
       if (file.name.endsWith(".json")) {
         const json = JSON.parse(evt.target.result);
-        const items = Array.isArray(json) ? json : [json];
+        const items = Array.isArray(json)
+          ? json
+          : (Array.isArray(json?.records) ? json.records : [json]);
+        const wrapperPeriodId = (!Array.isArray(json) && json?.periodId) ? json.periodId : null;
+        const wrapperPeriodName = (!Array.isArray(json) && json?.periodName) ? json.periodName : null;
 
-        // Tự động nhận diện kỳ thi từ JSON
-        for (const it of items) {
-          if (it && it.periodId && PERIOD_NAMES[it.periodId]) {
-            activePeriodId = it.periodId;
-            break;
+        // Tự động nhận diện kỳ thi từ JSON (kể cả kỳ thi mới động từ all_periods)
+        if (wrapperPeriodId) {
+          activePeriodId = wrapperPeriodId;
+          ensurePeriodInCatalog(wrapperPeriodId, wrapperPeriodName);
+        } else {
+          for (const it of items) {
+            if (it && it.periodId) {
+              activePeriodId = it.periodId;
+              ensurePeriodInCatalog(it.periodId, it.periodName);
+              break;
+            }
           }
         }
 
-        // Nếu chưa tìm thấy trong JSON, thử dò theo tên file
+        // Nếu chưa tìm thấy trong JSON, dò động theo tên file khớp mọi ID trong PERIOD_CATALOG
         if (activePeriodId === periodId) {
-          const fnMatch = file.name.match(/(GiuaHKI|CuoiHKI|GiuaHKII|CuoiHKII)_2026_2027/i);
-          if (fnMatch) {
-            const matchedKey = Object.keys(PERIOD_NAMES).find(k => k.toLowerCase() === fnMatch[0].toLowerCase());
-            if (matchedKey) activePeriodId = matchedKey;
+          const lowerFn = file.name.toLowerCase();
+          const sortedIds = Object.keys(PERIOD_NAMES).sort((a, b) => b.length - a.length);
+          const matchedKey = sortedIds.find(k => lowerFn.includes(k.toLowerCase()));
+          if (matchedKey) {
+            activePeriodId = matchedKey;
+          } else {
+            const fnMatch = file.name.match(/(GiuaHKI|CuoiHKI|GiuaHKII|CuoiHKII|ThiTh[A-Za-z0-9]+)_2026_?2027/i);
+            if (fnMatch) {
+              activePeriodId = fnMatch[0];
+              ensurePeriodInCatalog(activePeriodId, activePeriodId);
+            }
           }
         }
 
         if (activePeriodId !== periodId) {
+          ensurePeriodInCatalog(activePeriodId, wrapperPeriodName);
           document.getElementById("selPeriod").value = activePeriodId;
           updatePeriodDisplay();
           log(`📂 Tự động đồng bộ kỳ thi từ file: ${getPeriodName(activePeriodId)}`, "log-ok");
@@ -4636,7 +5408,7 @@ function processOfflineFile(file) {
               if (wanted.size === 0 || wanted.has(sbd)) {
                 records.push({
                   sbd,
-                  grade: String(doc.grade || "12"),
+                  grade: inferGrade(sbd, "", doc.grade),
                   periodId: doc.periodId || activePeriodId,
                   periodName: doc.periodName || getPeriodName(doc.periodId || activePeriodId),
                   headerRow: doc.headerRow || doc.headers || [],
@@ -4653,6 +5425,7 @@ function processOfflineFile(file) {
             if (typeof doc.studentRowsJson === "string") {
               try { rows = JSON.parse(doc.studentRowsJson); } catch {}
             } else if (Array.isArray(doc.studentRows)) rows = doc.studentRows;
+            else if (Array.isArray(doc.studentRow)) rows = [doc.studentRow];
 
             const hdrs = Array.isArray(doc.headerRow) ? doc.headerRow : [];
             rows.forEach(row => {
@@ -4661,7 +5434,7 @@ function processOfflineFile(file) {
                 if (wanted.size === 0 || wanted.has(sbd)) {
                   records.push({
                     sbd,
-                    grade: doc.grade || "12",
+                    grade: inferGrade(sbd, "", doc.grade),
                     periodId: activePeriodId,
                     periodName: getPeriodName(activePeriodId),
                     headerRow: hdrs,
@@ -4678,6 +5451,8 @@ function processOfflineFile(file) {
         const data = new Uint8Array(evt.target.result);
         const wb = XLSX.read(data, { type: "array" });
         wb.SheetNames.forEach(sheetName => {
+          const sl = sheetName.toLowerCase();
+          if (sl.includes("tb_mon") || sl.includes("trang_thai")) return; // bỏ qua sheet thống kê
           const ws = wb.Sheets[sheetName];
           const matrix = XLSX.utils.sheet_to_json(ws, { header: 1 });
           if (!matrix || matrix.length < 2) return;
@@ -4685,29 +5460,49 @@ function processOfflineFile(file) {
           // Tìm dòng header có SBD
           let headerIdx = 0;
           let sbdCol = 3;
+          let gradeCol = -1;
+          let clsCol = -1;
           for (let ri = 0; ri < Math.min(12, matrix.length); ri++) {
             const row = matrix[ri] || [];
-            const idx = row.findIndex(c => String(c || "").toLowerCase().includes("sbd") || String(c || "").toLowerCase().includes("số báo danh"));
-            if (idx >= 0) { headerIdx = ri; sbdCol = idx; break; }
+            const idx = row.findIndex(c => {
+              const t = String(c || "").toLowerCase();
+              return t.includes("sbd") || t.includes("số báo danh");
+            });
+            if (idx >= 0) {
+              headerIdx = ri;
+              sbdCol = idx;
+              gradeCol = row.findIndex(c => {
+                const t = String(c || "").toLowerCase().trim();
+                return t === "khối" || t === "khoi" || t === "grade";
+              });
+              clsCol = row.findIndex(c => {
+                const t = String(c || "").toLowerCase().trim();
+                return t === "lớp" || t === "lop" || t === "class";
+              });
+              break;
+            }
           }
           const headers = matrix[headerIdx] || [];
+          const sheetGradeHint = (sheetName.match(/\b(10|11|12)\b/) || [])[1] || "";
 
           for (let ri = headerIdx + 1; ri < matrix.length; ri++) {
             const row = matrix[ri] || [];
             if (!row || row.length === 0) continue;
             const sbd = normSBD(row[sbdCol] || row[3]);
-            if (sbd && sbd !== "12026218") {
-              if (wanted.size === 0 || wanted.has(sbd)) {
-                records.push({
-                  sbd,
-                  grade: "12",
-                  periodId: activePeriodId,
-                  periodName: getPeriodName(activePeriodId),
-                  headerRow: headers,
-                  row
-                });
-                matched.add(sbd);
-              }
+            // Bỏ qua dòng TBM LỚP / TOÀN KHỐI (Điều 3)
+            if (!sbd || !/^\d{6,}/.test(sbd) || sbd === "12026218") continue;
+            if (wanted.size === 0 || wanted.has(sbd)) {
+              const rowCls = clsCol >= 0 ? String(row[clsCol] || "") : "";
+              const rowGrade = gradeCol >= 0 ? String(row[gradeCol] || "") : sheetGradeHint;
+              records.push({
+                sbd,
+                grade: inferGrade(sbd, rowCls, rowGrade),
+                periodId: activePeriodId,
+                periodName: getPeriodName(activePeriodId),
+                headerRow: headers,
+                row
+              });
+              matched.add(sbd);
             }
           }
         });
@@ -4748,6 +5543,17 @@ function processOfflineFile(file) {
 }
 
 /* ── Helpers ── */
+function inferGrade(sbd, cls, explicitGrade) {
+  const s = String(sbd || "").trim();
+  const c = String(cls || "").trim();
+  const g = String(explicitGrade || "").trim().replace(/^kh[oố]i\s*/i, "");
+  if (["10", "11", "12"].includes(g)) return g;
+  if (s.startsWith("10") || c.startsWith("10")) return "10";
+  if (s.startsWith("11") || c.startsWith("11")) return "11";
+  if (s.startsWith("12") || c.startsWith("12")) return "12";
+  return "12";
+}
+
 function parseSBDs(raw) {
   return [...new Set(raw.match(/\d{8}/g) || [])].filter(s => s !== "12026218");
 }
@@ -4789,12 +5595,15 @@ window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("txtSBD").value = DEFAULT_SBDS;
   updateCount();
   updateFSBase();
-  syncConfigFromWeb(false);
+  loadPeriodsMetaFromStorage();
+  renderPeriodOptions(false);
   const periodSel = document.getElementById("selPeriod");
   if (periodSel) {
-    updatePeriodDisplay();
     periodSel.addEventListener("change", updatePeriodDisplay);
   }
+  syncConfigFromWeb(false);
+  syncPeriodsFromFirestore(false);
+  probeServerBackups();
 });
 
 /* ── findSBDInRows ── */
@@ -5237,12 +6046,462 @@ window.startFetch = async function() {
   }
 };
 
+/* ── Toggle sub-panels (Phổ điểm & So sánh 2 kỳ) ── */
+window.toggleSubPanel = function(name) {
+  const ana = document.getElementById("analyticsPanel");
+  const cmp = document.getElementById("comparePanel");
+  const bAna = document.getElementById("btnToggleAnalytics");
+  const bCmp = document.getElementById("btnToggleCompare");
+
+  if (_activeSubPanel === name) {
+    _activeSubPanel = null;
+    if (ana) ana.style.display = "none";
+    if (cmp) cmp.style.display = "none";
+    if (bAna) bAna.classList.remove("active");
+    if (bCmp) bCmp.classList.remove("active");
+    return;
+  }
+
+  _activeSubPanel = name;
+  if (ana) ana.style.display = name === "analytics" ? "block" : "none";
+  if (cmp) cmp.style.display = name === "compare" ? "block" : "none";
+  if (bAna) bAna.classList.toggle("active", name === "analytics");
+  if (bCmp) bCmp.classList.toggle("active", name === "compare");
+
+  if (name === "analytics") {
+    populateAnalyticsScope();
+    renderAnalytics();
+  } else if (name === "compare") {
+    populateCompareSelectors();
+  }
+};
+
+/* ══════════════════════════════════════════════════════════════
+   PHỔ ĐIỂM & PHÂN TÍCH NHANH (PURE HTML/CSS — 100% OFFLINE)
+   ══════════════════════════════════════════════════════════════ */
+function populateAnalyticsScope() {
+  const sel = document.getElementById("anaScope");
+  if (!sel || !_processedData) return;
+  const prev = sel.value;
+  const classes = Array.from(_processedData.classMap.keys()).sort((a, b) => {
+    const na = parseInt(a.replace(/\D/g, "") || "0", 10);
+    const nb = parseInt(b.replace(/\D/g, "") || "0", 10);
+    return na !== nb ? na - nb : a.localeCompare(b);
+  });
+  const grades = ["12", "11", "10"].filter(g => (_processedData.gradeMap.get(g) || []).length > 0);
+  const opts = [];
+  grades.forEach(g => opts.push(`<option value="g:${g}">Khối ${g} (${_processedData.gradeMap.get(g).length} HS)</option>`));
+  opts.push(`<option value="all">Toàn bộ (${_processedData.students.length} HS)</option>`);
+  classes.forEach(c => opts.push(`<option value="c:${escHtml(c)}">Lớp ${escHtml(c)} (${_processedData.classMap.get(c).length} HS)</option>`));
+  sel.innerHTML = opts.join("");
+  if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  else if (grades.length) sel.value = `g:${grades[0]}`;
+}
+
+window.renderAnalytics = function() {
+  if (!_processedData) return;
+  const scopeVal = document.getElementById("anaScope")?.value || "all";
+  const metric = document.getElementById("anaMetric")?.value || "toan";
+  const statsEl = document.getElementById("anaStatsGrid");
+  const histEl = document.getElementById("anaHistogram");
+  const labelsEl = document.getElementById("anaHistLabels");
+  const noteEl = document.getElementById("anaNote");
+
+  let list = _processedData.students;
+  let scopeLabel = "Toàn bộ";
+  if (scopeVal.startsWith("g:")) {
+    const g = scopeVal.slice(2);
+    list = _processedData.gradeMap.get(g) || [];
+    scopeLabel = `Khối ${g}`;
+  } else if (scopeVal.startsWith("c:")) {
+    const c = scopeVal.slice(2);
+    list = _processedData.classMap.get(c) || [];
+    scopeLabel = `Lớp ${c}`;
+  }
+
+  const vals = list.map(s => s[metric]).filter(v => v !== null && !isNaN(v)).sort((a, b) => a - b);
+  if (!vals.length) {
+    if (statsEl) statsEl.innerHTML = "";
+    if (histEl) histEl.innerHTML = `<div style="width:100%;text-align:center;color:#94a3b8;font-size:.84rem;padding:40px 0;">Không có dữ liệu điểm môn ${escHtml(METRIC_LABELS[metric] || metric)} cho ${escHtml(scopeLabel)}.</div>`;
+    if (labelsEl) labelsEl.innerHTML = "";
+    if (noteEl) noteEl.textContent = "";
+    return;
+  }
+
+  const isCombo = ["a00", "a01", "b00", "c00", "d01", "d07"].includes(metric);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const mid = vals.length % 2 === 1 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+  const minV = vals[0];
+  const maxV = vals[vals.length - 1];
+  const passThresh = isCombo ? 15 : 5;
+  const goodThresh = isCombo ? 24 : 8;
+  const passPct = ((vals.filter(v => v >= passThresh).length / vals.length) * 100).toFixed(1);
+  const goodPct = ((vals.filter(v => v >= goodThresh).length / vals.length) * 100).toFixed(1);
+
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <div class="mini-stat"><div class="val">${vals.length}</div><div class="lbl">Học sinh có điểm</div></div>
+      <div class="mini-stat"><div class="val" style="color:#047857">${maxV.toFixed(2)}</div><div class="lbl">Cao nhất</div></div>
+      <div class="mini-stat"><div class="val">${avg.toFixed(2)}</div><div class="lbl">Trung bình</div></div>
+      <div class="mini-stat"><div class="val" style="color:#4f46e5">${mid.toFixed(2)}</div><div class="lbl">Trung vị</div></div>
+      <div class="mini-stat"><div class="val" style="color:#dc2626">${minV.toFixed(2)}</div><div class="lbl">Thấp nhất</div></div>
+      <div class="mini-stat"><div class="val" style="color:#d97706">${passPct}%</div><div class="lbl">Tỉ lệ ≥ ${passThresh}đ</div></div>
+      <div class="mini-stat"><div class="val" style="color:#059669">${goodPct}%</div><div class="lbl">Tỉ lệ ≥ ${goodThresh}đ</div></div>
+    `;
+  }
+
+  const buckets = isCombo
+    ? [
+        { label: "< 12", min: -Infinity, max: 12, cls: "bad" },
+        { label: "12–15", min: 12, max: 15, cls: "low" },
+        { label: "15–18", min: 15, max: 18, cls: "low" },
+        { label: "18–21", min: 18, max: 21, cls: "mid" },
+        { label: "21–24", min: 21, max: 24, cls: "mid" },
+        { label: "24–27", min: 24, max: 27, cls: "high" },
+        { label: "27–30", min: 27, max: Infinity, cls: "high" },
+      ]
+    : [
+        { label: "0–2", min: -Infinity, max: 2, cls: "bad" },
+        { label: "2–4", min: 2, max: 4, cls: "bad" },
+        { label: "4–5", min: 4, max: 5, cls: "low" },
+        { label: "5–6", min: 5, max: 6, cls: "low" },
+        { label: "6–7", min: 6, max: 7, cls: "mid" },
+        { label: "7–8", min: 7, max: 8, cls: "mid" },
+        { label: "8–9", min: 8, max: 9, cls: "high" },
+        { label: "9–10", min: 9, max: Infinity, cls: "high" },
+      ];
+
+  const counts = buckets.map(b => vals.filter(v => v >= b.min && v < b.max).length);
+  const maxC = Math.max(...counts, 1);
+
+  if (histEl) {
+    histEl.innerHTML = buckets.map((b, i) => {
+      const h = Math.round((counts[i] / maxC) * 135);
+      const pct = ((counts[i] / vals.length) * 100).toFixed(1);
+      return `<div class="hist-col" title="${b.label}: ${counts[i]} HS (${pct}%)">
+        <div class="hist-count">${counts[i] > 0 ? counts[i] : ""}</div>
+        <div class="hist-bar ${b.cls}" style="height:${Math.max(counts[i] > 0 ? 4 : 2, h)}px"></div>
+      </div>`;
+    }).join("");
+  }
+  if (labelsEl) {
+    labelsEl.innerHTML = buckets.map(b => `<div class="hist-label">${b.label}</div>`).join("");
+  }
+  if (noteEl) {
+    const mixedGradeWarn = (scopeVal === "all" && _processedData.gradeMap.size > 1)
+      ? " ⚠️ Lưu ý: Đang gộp nhiều khối — đề xuất chọn riêng Khối 12 / 11 / 10 để đánh giá chính xác hơn (Điều 2)."
+      : "";
+    noteEl.textContent = `Phạm vi: ${scopeLabel} · Môn/tổ hợp: ${METRIC_LABELS[metric] || metric}.${mixedGradeWarn}`;
+  }
+};
+
+/* ══════════════════════════════════════════════════════════════
+   SO SÁNH TIẾN BỘ GIỮA 2 KỲ THI (CẢM HỨNG TỪ WEB MỚI — 0 QUOTA)
+   ══════════════════════════════════════════════════════════════ */
+function populateCompareSelectors() {
+  const selA = document.getElementById("cmpPeriodA");
+  const selB = document.getElementById("cmpPeriodB");
+  if (!selA || !selB) return;
+  const prevA = selA.value;
+  const prevB = selB.value;
+  const sorted = [...PERIOD_CATALOG].sort((a, b) => (a.order || 0) - (b.order || 0));
+  const optsHtml = sorted.map(p => {
+    const tag = _serverBackupAvailability[p.id] || readCacheEntry(p.id) ? " ✓" : "";
+    return `<option value="${escHtml(p.id)}">${escHtml(getPeriodName(p.id))}${tag}</option>`;
+  }).join("");
+  selA.innerHTML = optsHtml;
+  selB.innerHTML = optsHtml;
+
+  if (prevA && sorted.some(p => p.id === prevA)) selA.value = prevA;
+  else if (sorted.length > 0) selA.value = sorted[0].id;
+  if (prevB && sorted.some(p => p.id === prevB)) selB.value = prevB;
+  else if (sorted.length > 1) selB.value = sorted[Math.min(1, sorted.length - 1)].id;
+}
+
+async function loadDatasetForPeriod(periodId) {
+  if (_currentPeriodLoaded === periodId && _currentRecords && _currentRecords.length > 0) {
+    return _currentRecords;
+  }
+  const entry = readCacheEntry(periodId);
+  if (entry && entry.records.length > 0) {
+    return entry.records.filter(r => r.sbd !== "12026218");
+  }
+  for (const url of [`./backup_${encodeURIComponent(periodId)}.json`, `https://raw.githubusercontent.com/Loner5555/score/main/backup_${encodeURIComponent(periodId)}.json`]) {
+    try {
+      const resp = await fetch(url, { cache: "no-cache" });
+      if (resp.ok) {
+        const arr = await resp.json();
+        if (Array.isArray(arr) && arr.length > 0) {
+          return arr.filter(it => normSBD(it.sbd || (it.row && it.row[3])) !== "12026218");
+        }
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+window.runPeriodComparison = async function() {
+  const pidA = document.getElementById("cmpPeriodA")?.value;
+  const pidB = document.getElementById("cmpPeriodB")?.value;
+  const out = document.getElementById("compareOutput");
+  if (!out) return;
+  if (!pidA || !pidB || pidA === pidB) {
+    out.innerHTML = `<div class="alert alert-warn">Vui lòng chọn <strong>2 kỳ thi khác nhau</strong> để so sánh tiến bộ.</div>`;
+    return;
+  }
+  out.innerHTML = `<div style="padding:14px; text-align:center; font-size:.84rem; color:#475569;">⏳ Đang nạp dữ liệu 2 kỳ thi (0 Quota)...</div>`;
+
+  const [rawA, rawB] = await Promise.all([loadDatasetForPeriod(pidA), loadDatasetForPeriod(pidB)]);
+  if (!rawA || !rawB) {
+    const missingNames = [];
+    if (!rawA) missingNames.push(getPeriodName(pidA));
+    if (!rawB) missingNames.push(getPeriodName(pidB));
+    out.innerHTML = `<div class="alert alert-warn">Chưa có dữ liệu Cache hoặc Bản sao lưu Server cho: <strong>${missingNames.map(escHtml).join(", ")}</strong>.<br/>Hãy quét online hoặc kéo thả file Offline của kỳ đó trước, sau đó quay lại so sánh!</div>`;
+    return;
+  }
+
+  const dataA = processRecords(rawA);
+  const dataB = processRecords(rawB);
+  const mapA = new Map(dataA.students.map(s => [s.sbd, s]));
+  const mapB = new Map(dataB.students.map(s => [s.sbd, s]));
+  const common = [];
+  mapB.forEach((sb, sbd) => {
+    const sa = mapA.get(sbd);
+    if (sa) common.push({ sbd, a: sa, b: sb });
+  });
+
+  if (!common.length) {
+    out.innerHTML = `<div class="alert alert-warn">Hai kỳ thi không có học sinh trùng SBD nào để so sánh.</div>`;
+    return;
+  }
+
+  _lastComparisonCache = { pidA, pidB, mapA, mapB, common };
+
+  const fmtDelta = (d) => {
+    if (d == null || isNaN(d)) return `<span class="delta-flat">—</span>`;
+    const r = Math.round(d * 100) / 100;
+    if (r > 0) return `<span class="delta-up">▲ +${r.toFixed(2)}</span>`;
+    if (r < 0) return `<span class="delta-down">▼ ${r.toFixed(2)}</span>`;
+    return `<span class="delta-flat">● 0.00</span>`;
+  };
+
+  // Bảng chênh lệch TBM tách riêng từng Khối (Điều 6)
+  const cmpSubjects = ["toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia", "tbm", "a00", "a01", "b00", "c00", "d01", "d07"];
+  const gradeRowsHtml = ["12", "11", "10"].map(g => {
+    const gCommon = common.filter(x => x.b.grade === g);
+    if (!gCommon.length) return "";
+    const cells = cmpSubjects.map(k => {
+      const va = gCommon.map(x => x.a[k]).filter(v => v !== null);
+      const vb = gCommon.map(x => x.b[k]).filter(v => v !== null);
+      if (!va.length || !vb.length) return `<td style="text-align:center">—</td>`;
+      const avgA = va.reduce((p, c) => p + c, 0) / va.length;
+      const avgB = vb.reduce((p, c) => p + c, 0) / vb.length;
+      return `<td style="text-align:center">${fmtDelta(avgB - avgA)}<div style="font-size:.66rem;color:#64748b">${avgA.toFixed(2)}→${avgB.toFixed(2)}</div></td>`;
+    }).join("");
+    return `<tr><td style="font-weight:800;color:#92400e;background:#fef3c7;">KHỐI ${g} (${gCommon.length})</td>${cells}</tr>`;
+  }).join("");
+
+  // Top 10 tiến bộ tổng điểm lớn nhất
+  const improved = common
+    .filter(x => x.a.tong !== null && x.b.tong !== null)
+    .map(x => ({
+      sbd: x.sbd,
+      name: x.b.name,
+      cls: x.b.cls,
+      grade: x.b.grade,
+      diffTong: Math.round((x.b.tong - x.a.tong) * 100) / 100,
+      rankA: Number(x.a.h_tong_khoi) || null,
+      rankB: Number(x.b.h_tong_khoi) || null,
+    }))
+    .sort((p, q) => q.diffTong - p.diffTong)
+    .slice(0, 10);
+
+  const declined = common
+    .filter(x => x.a.tong !== null && x.b.tong !== null)
+    .map(x => ({
+      sbd: x.sbd,
+      name: x.b.name,
+      cls: x.b.cls,
+      diffTong: Math.round((x.b.tong - x.a.tong) * 100) / 100,
+    }))
+    .sort((p, q) => p.diffTong - q.diffTong)
+    .slice(0, 5);
+
+  const impHtml = improved.map((it, idx) => {
+    const rkTxt = (it.rankA && it.rankB) ? ` · Hạng K${it.grade}: #${it.rankA}→#${it.rankB}` : "";
+    return `<div class="compare-list-item">
+      <div><strong>#${idx+1} ${escHtml(it.name)}</strong> <span style="color:#64748b;font-size:.74rem">(${escHtml(it.cls)}${rkTxt})</span></div>
+      <div class="${it.diffTong >= 0 ? "delta-up" : "delta-down"}">${it.diffTong >= 0 ? "+" : ""}${it.diffTong.toFixed(2)} đ</div>
+    </div>`;
+  }).join("");
+
+  const decHtml = declined.map((it, idx) =>
+    `<div class="compare-list-item">
+      <div><strong>#${idx+1} ${escHtml(it.name)}</strong> <span style="color:#64748b;font-size:.74rem">(${escHtml(it.cls)})</span></div>
+      <div class="delta-down">${it.diffTong.toFixed(2)} đ</div>
+    </div>`
+  ).join("");
+
+  out.innerHTML = `
+    <div style="font-size:.82rem; color:#0f172a; margin-bottom:8px;">
+      Đã đối chiếu <strong>${common.length}</strong> học sinh giữa <strong>${escHtml(getPeriodName(pidA))}</strong> và <strong>${escHtml(getPeriodName(pidB))}</strong>:
+    </div>
+    <div class="table-container" style="max-height:240px; margin-top:6px;">
+      <table>
+        <thead><tr><th>Khối</th>${cmpSubjects.map(k => `<th style="text-align:center">${escHtml(METRIC_LABELS[k] || k)}</th>`).join("")}</tr></thead>
+        <tbody>${gradeRowsHtml}</tbody>
+      </table>
+    </div>
+    <div class="compare-cards">
+      <div class="compare-box">
+        <h4>🚀 Top 10 học sinh tiến bộ tổng điểm nhất</h4>
+        ${impHtml || "<div style='color:#94a3b8;font-size:.8rem'>Không có dữ liệu.</div>"}
+      </div>
+      <div class="compare-box">
+        <h4>🔍 Tra cứu so sánh chi tiết 1 học sinh</h4>
+        <input type="text" id="cmpStudentInput" placeholder="Nhập SBD hoặc tên học sinh..." oninput="renderComparisonStudentLookup()" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:.82rem;margin-bottom:8px;" />
+        <div id="cmpStudentResult" style="font-size:.8rem;color:#64748b;">Gõ SBD hoặc tên để xem chênh lệch từng môn (bao gồm Tin &amp; GDKT&amp;PL nếu có).</div>
+        <h4 style="margin-top:14px;">⚠️ Top 5 giảm tổng điểm cần chú ý</h4>
+        ${decHtml}
+      </div>
+    </div>
+  `;
+};
+
+window.renderComparisonStudentLookup = function() {
+  const res = document.getElementById("cmpStudentResult");
+  const q = (document.getElementById("cmpStudentInput")?.value || "").toLowerCase().trim();
+  if (!res || !_lastComparisonCache) return;
+  if (!q) {
+    res.innerHTML = `<span style="color:#64748b">Gõ SBD hoặc tên để xem chênh lệch từng môn.</span>`;
+    return;
+  }
+  const hit = _lastComparisonCache.common.find(x => x.sbd.includes(q) || x.b.name.toLowerCase().includes(q));
+  if (!hit) {
+    res.innerHTML = `<span style="color:#b91c1c">Không tìm thấy học sinh phù hợp.</span>`;
+    return;
+  }
+  const keys = ["toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia", "tin", "gdcd", "tong", "tbm", "a00", "a01", "b00", "c00", "d01", "d07"];
+  const rows = [];
+  if (hit.a.h_tong_khoi && hit.b.h_tong_khoi) {
+    const rDiff = Number(hit.a.h_tong_khoi) - Number(hit.b.h_tong_khoi);
+    const cls = rDiff > 0 ? "delta-up" : (rDiff < 0 ? "delta-down" : "delta-flat");
+    rows.push(`<div class="compare-list-item"><span><strong>Xếp hạng Khối ${hit.b.grade}</strong></span><span>#${hit.a.h_tong_khoi} → #${hit.b.h_tong_khoi} <span class="${cls}">(${rDiff > 0 ? "+" : ""}${rDiff})</span></span></div>`);
+  }
+  keys.forEach(k => {
+    const va = hit.a[k], vb = hit.b[k];
+    if (va == null && vb == null) return;
+    const d = (va != null && vb != null) ? Math.round((vb - va) * 100) / 100 : null;
+    const dHtml = d == null ? "" : `<span class="${d > 0 ? "delta-up" : (d < 0 ? "delta-down" : "delta-flat")}">(${d > 0 ? "+" : ""}${d.toFixed(2)})</span>`;
+    rows.push(`<div class="compare-list-item"><span>${escHtml(METRIC_LABELS[k] || k)}</span><span>${va != null ? va.toFixed(2) : "—"} → <strong>${vb != null ? vb.toFixed(2) : "—"}</strong> ${dHtml}</span></div>`);
+  });
+  res.innerHTML = `<div style="font-weight:800;color:#1e3a8a;margin-bottom:4px;">${escHtml(hit.b.name)} (${escHtml(hit.b.cls)} · ${escHtml(hit.sbd)})</div>${rows.join("")}`;
+};
+
+/* ══════════════════════════════════════════════════════════════
+   PHIẾU ĐIỂM CÁ NHÂN POPUP (XEM / SAO CHÉP GỬI ZALO / IN PHIẾU)
+   ══════════════════════════════════════════════════════════════ */
+let _modalStudent = null;
+
+window.openStudentModal = function(sbd) {
+  if (!_processedData) return;
+  const s = _processedData.students.find(x => x.sbd === sbd);
+  if (!s) return;
+  _modalStudent = s;
+  const modal = document.getElementById("studentModal");
+  const nameEl = document.getElementById("smName");
+  const metaEl = document.getElementById("smMeta");
+  const bodyEl = document.getElementById("smBody");
+  if (!modal || !bodyEl) return;
+
+  nameEl.textContent = s.name;
+  metaEl.innerHTML = `Lớp <strong>${escHtml(s.cls)}</strong> · Khối ${escHtml(s.grade)} · SBD: <code>${escHtml(s.sbd)}</code>${s.dob ? ` · NS: ${escHtml(s.dob)}` : ""} · ${escHtml(getPeriodName(s.period))}`;
+
+  const subjKeys = ["toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia"];
+  if (s.tin != null) subjKeys.push("tin");
+  if (s.gdcd != null) subjKeys.push("gdcd");
+  const subjHtml = subjKeys
+    .filter(k => s[k] != null)
+    .map(k => `<div class="score-chip"><div class="subj">${escHtml(METRIC_LABELS[k])}</div><div class="pt">${s[k].toFixed(2).replace(/\.00$/, "")}</div></div>`)
+    .join("");
+
+  const combos = [
+    ["A00", s.a00, s.h_a00_lop, s.h_a00_khoi],
+    ["A01", s.a01, s.h_a01_lop, s.h_a01_khoi],
+    ["B00", s.b00, s.h_b00_lop, s.h_b00_khoi],
+    ["C00", s.c00, s.h_c00_lop, s.h_c00_khoi],
+    ["D01", s.d01, s.h_d01_lop, s.h_d01_khoi],
+    ["D07", s.d07, s.h_d07_lop, s.h_d07_khoi],
+  ].filter(c => c[1] != null);
+
+  const comboHtml = combos.length
+    ? combos.map(([name, val, rl, rk]) => `<div class="score-chip combo"><div class="subj">${name}</div><div class="pt">${val.toFixed(2)}</div><div class="rk">Lớp #${rl || "—"} · K${s.grade} #${rk || "—"}</div></div>`).join("")
+    : `<div style="font-size:.82rem;color:#64748b;grid-column:1/-1;">Chưa đủ 3 môn để tính tổ hợp xét tuyển.</div>`;
+
+  bodyEl.innerHTML = `
+    <div class="mini-stat-grid">
+      <div class="mini-stat"><div class="val">${s.tong != null ? s.tong.toFixed(2) : "—"}</div><div class="lbl">Tổng điểm</div></div>
+      <div class="mini-stat"><div class="val" style="color:#059669">${s.tbm != null ? s.tbm.toFixed(2) : "—"}</div><div class="lbl">TBM</div></div>
+      <div class="mini-stat"><div class="val" style="color:#d97706">${s.h_tong_lop ? "#" + s.h_tong_lop : "—"}</div><div class="lbl">Hạng Lớp ${escHtml(s.cls)}</div></div>
+      <div class="mini-stat"><div class="val" style="color:#4f46e5">${s.h_tong_khoi ? "#" + s.h_tong_khoi : "—"}</div><div class="lbl">Hạng Khối ${escHtml(s.grade)}</div></div>
+      <div class="mini-stat"><div class="val" style="color:#475569">${s.h_tong_truong ? "#" + s.h_tong_truong : "—"}</div><div class="lbl">Tham khảo Trường</div></div>
+    </div>
+    <div style="font-size:.82rem;font-weight:800;color:#334155;">📚 Điểm từng môn</div>
+    <div class="score-chip-grid">${subjHtml || "<span style='color:#94a3b8'>Chưa có điểm</span>"}</div>
+    <div style="font-size:.82rem;font-weight:800;color:#1e40af;">🎯 Điểm &amp; thứ hạng 6 tổ hợp xét tuyển</div>
+    <div class="score-chip-grid">${comboHtml}</div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:14px;">
+      <button type="button" onclick="copyStudentReport()" style="background:#2563eb;color:white;border:none;padding:9px 14px;border-radius:8px;font-weight:700;font-size:.84rem;cursor:pointer;">📋 Sao chép gửi Zalo / Messenger</button>
+      <button type="button" onclick="window.print()" style="background:#0f172a;color:white;border:none;padding:9px 14px;border-radius:8px;font-weight:700;font-size:.84rem;cursor:pointer;">🖨️ In phiếu điểm</button>
+      <button type="button" onclick="closeStudentModal()" style="background:white;color:#475569;border:1px solid #cbd5e1;padding:9px 14px;border-radius:8px;font-weight:600;font-size:.84rem;cursor:pointer;">Đóng</button>
+    </div>
+  `;
+  modal.classList.add("open");
+};
+
+window.closeStudentModal = function() {
+  const modal = document.getElementById("studentModal");
+  if (modal) modal.classList.remove("open");
+};
+
+window.copyStudentReport = async function() {
+  const s = _modalStudent;
+  if (!s) return;
+  const lines = [
+    `📊 PHIẾU ĐIỂM THPT LÊ QUÝ ĐÔN — ${getPeriodName(s.period)}`,
+    `👤 ${s.name} | Lớp ${s.cls} | SBD: ${s.sbd}${s.dob ? ` | NS: ${s.dob}` : ""}`,
+    `────────────────────`,
+  ];
+  ["toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia", "tin", "gdcd"].forEach(k => {
+    if (s[k] != null) lines.push(`• ${METRIC_LABELS[k]}: ${s[k].toFixed(2).replace(/\.00$/, "")}`);
+  });
+  lines.push(`────────────────────`);
+  lines.push(`⭐ Tổng điểm: ${s.tong != null ? s.tong.toFixed(2) : "—"} | TBM: ${s.tbm != null ? s.tbm.toFixed(2) : "—"}`);
+  lines.push(`🏅 Hạng Lớp: #${s.h_tong_lop || "—"} | Hạng Khối ${s.grade}: #${s.h_tong_khoi || "—"}`);
+  const combos = [["A00", s.a00, s.h_a00_lop, s.h_a00_khoi], ["A01", s.a01, s.h_a01_lop, s.h_a01_khoi], ["B00", s.b00, s.h_b00_lop, s.h_b00_khoi], ["C00", s.c00, s.h_c00_lop, s.h_c00_khoi], ["D01", s.d01, s.h_d01_lop, s.h_d01_khoi], ["D07", s.d07, s.h_d07_lop, s.h_d07_khoi]].filter(c => c[1] != null);
+  if (combos.length) {
+    lines.push(`🎯 Tổ hợp:`);
+    combos.forEach(([n, v, rl, rk]) => lines.push(`  - ${n}: ${v.toFixed(2)} (Lớp #${rl || "—"} | K${s.grade} #${rk || "—"})`));
+  }
+  try {
+    await navigator.clipboard.writeText(lines.join("\n"));
+    alert("✅ Đã sao chép phiếu điểm vào bộ nhớ tạm! Bạn có thể dán (Ctrl+V) vào Zalo/Messenger ngay.");
+  } catch (e) {
+    prompt("Sao chép nội dung bên dưới:", lines.join("\n"));
+  }
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeStudentModal();
+});
+
 /* ── Download ── */
 window.downloadXLSX = function() {
   if (!_xlsxBlob) return;
+  const periodId = _currentPeriodLoaded || document.getElementById("selPeriod")?.value || "LQD";
   const url = URL.createObjectURL(_xlsxBlob);
   const a = document.createElement("a");
-  a.href = url; a.download = "Bang_diem_loc_theo_SBD.xlsx";
+  a.href = url; a.download = `Bang_diem_LQD_${periodId}.xlsx`;
   a.click(); URL.revokeObjectURL(url);
 };
 </script>

@@ -37,7 +37,46 @@ AVAILABLE_PERIODS = {
     "2": ("CuoiHKI_2026_2027", "Cuối Kì 1 (2026 - 2027)"),
     "3": ("GiuaHKII_2026_2027", "Giữa Kì 2 (2026 - 2027)"),
     "4": ("CuoiHKII_2026_2027", "Cuối Kì 2 (2026 - 2027)"),
+    "5": ("ThiThTtNghipLn1_20262027", "Thi Thử Tốt Nghiệp Lần 1 (2026 - 2027)"),
+    "6": ("ThiThTtNghipLn2_20262027", "Thi Thử Tốt Nghiệp Lần 2 (2026 - 2027)"),
+    "7": ("ThiThTtNghipLn3_20262027", "Thi Thử Tốt Nghiệp Lần 3 (2026 - 2027)"),
 }
+LATEST_PERIOD_ID = "ThiThTtNghipLn3_20262027"
+
+
+def sync_periods_from_firestore():
+    """Đồng bộ động danh sách đợt thi mới nhất từ Firestore exam_periods/all_periods (chỉ 1 lượt đọc)."""
+    global AVAILABLE_PERIODS, LATEST_PERIOD_ID
+    try:
+        doc = fetch_doc("exam_periods", "all_periods")
+        if not doc:
+            return
+        plist = doc.get("list")
+        if isinstance(plist, list) and plist:
+            sorted_list = sorted(
+                [p for p in plist if isinstance(p, dict) and p.get("id") and p.get("name")],
+                key=lambda x: x.get("order", 999),
+            )
+            if sorted_list:
+                AVAILABLE_PERIODS = {}
+                for idx, p in enumerate(sorted_list, 1):
+                    sy = p.get("schoolYear", "")
+                    pname = p["name"]
+                    label = pname if "(" in pname or not sy else f"{pname} ({sy})"
+                    AVAILABLE_PERIODS[str(idx)] = (p["id"], label)
+        active_id = doc.get("activePeriodId")
+        if isinstance(active_id, str) and active_id:
+            LATEST_PERIOD_ID = active_id
+        elif AVAILABLE_PERIODS:
+            LATEST_PERIOD_ID = list(AVAILABLE_PERIODS.values())[-1][0]
+        print(f"[*] Đã đồng bộ {len(AVAILABLE_PERIODS)} đợt thi từ Firestore (mới nhất: {get_period_name(LATEST_PERIOD_ID)}).")
+    except RuntimeError as e:
+        if str(e) == "QUOTA_EXCEEDED":
+            print("[!] Firestore đang hết quota — dùng danh sách 7 đợt thi mặc định.")
+        else:
+            print(f"[!] Không thể đồng bộ danh sách đợt thi: {e}")
+    except Exception as e:
+        print(f"[!] Không thể đồng bộ danh sách đợt thi: {e}")
 
 
 def get_period_name(period_id: str) -> str:
@@ -104,18 +143,26 @@ def fetch_doc(collection: str, doc_id: str):
 
 def main():
     sync_latest_config_from_web()
+    sync_periods_from_firestore()
 
-    # Chọn kỳ thi (tự động hoặc tương tác)
+    # Chọn kỳ thi (tự động, --latest, hoặc tương tác)
     if len(sys.argv) > 1:
-        period_id = sys.argv[1]
+        arg = sys.argv[1].strip()
+        if arg in ("--latest", "latest"):
+            period_id = LATEST_PERIOD_ID
+        elif arg in AVAILABLE_PERIODS:
+            period_id = AVAILABLE_PERIODS[arg][0]
+        else:
+            period_id = arg
     elif sys.stdin.isatty():
         print("\n--- CHỌN KỲ THI TRA CỨU ---")
         for k, (pid, pname) in AVAILABLE_PERIODS.items():
-            print(f" [{k}] {pname} ({pid})")
-        choice = input("Nhập số (1-4) hoặc Enter để chọn Giữa Kì 1 mặc định: ").strip()
-        period_id = AVAILABLE_PERIODS.get(choice, ("GiuaHKI_2026_2027", ""))[0]
+            mark = "  [● Mới nhất]" if pid == LATEST_PERIOD_ID else ""
+            print(f" [{k}] {pname} ({pid}){mark}")
+        choice = input(f"Nhập số (1-{len(AVAILABLE_PERIODS)}) hoặc Enter để chọn mới nhất ({get_period_name(LATEST_PERIOD_ID)}): ").strip()
+        period_id = AVAILABLE_PERIODS.get(choice, (LATEST_PERIOD_ID, ""))[0]
     else:
-        period_id = "GiuaHKI_2026_2027"
+        period_id = LATEST_PERIOD_ID
 
     sbd_file = Path("sbd.txt")
     if not sbd_file.exists():
