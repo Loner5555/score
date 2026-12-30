@@ -4077,18 +4077,43 @@ window.syncPeriodsFromFirestore = async function(force = false) {
   }
 };
 
-/* Kiểm tra nhẹ (HEAD, không custom headers → CORS-safe) các file backup_*.json sẵn có trên server */
+/* Danh sách URL sao lưu chuẩn theo kỳ thi (hỗ trợ cả backup_*.json lẫn lqd_backup_*.json để tương thích ngược) */
+function getBackupCandidateUrls(periodId, localOnly = false) {
+  const enc = encodeURIComponent(periodId);
+  const urls = [
+    `./backup_${enc}.json`,
+    `./lqd_backup_${enc}.json`,
+  ];
+  if (!localOnly) {
+    urls.push(
+      `https://raw.githubusercontent.com/Loner5555/score/main/backup_${enc}.json`,
+      `https://raw.githubusercontent.com/Loner5555/score/main/lqd_backup_${enc}.json`
+    );
+  }
+  return urls;
+}
+
+/* Kiểm tra nhẹ (HEAD, không custom headers → CORS-safe) các file sao lưu sẵn có trên server */
 async function probeServerBackups() {
   const checks = PERIOD_CATALOG.map(async p => {
-    try {
-      const resp = await fetch(`./backup_${encodeURIComponent(p.id)}.json`, { method: "HEAD", cache: "no-cache" });
-      _serverBackupAvailability[p.id] = resp.ok;
-    } catch (e) {
-      // ignore local file:// CORS error
+    let found = false;
+    for (const url of getBackupCandidateUrls(p.id, true)) {
+      try {
+        const resp = await fetch(url, { method: "HEAD", cache: "no-cache" });
+        const ct = (resp.headers.get("content-type") || "").toLowerCase();
+        if (resp.ok && !ct.includes("text/html")) {
+          found = true;
+          break;
+        }
+      } catch (e) {
+        // ignore local file:// CORS error
+      }
     }
+    _serverBackupAvailability[p.id] = found;
   });
   await Promise.allSettled(checks);
   renderPeriodQuickChips();
+  populateCompareSelectors();
 }
 
 function renderPeriodQuickChips() {
@@ -4210,7 +4235,7 @@ window.downloadBackupJSON = function() {
     headerRow: r.headerRow || r.headers || [],
     row: r.row
   }));
-  const fileName = `lqd_backup_${periodId}.json`;
+  const fileName = `backup_${periodId}.json`;
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(cleanRecords, null, 2));
   const dlAnchor = document.createElement('a');
   dlAnchor.setAttribute("href", dataStr);
@@ -4236,9 +4261,9 @@ window.showCloudSyncInstructions = function() {
   alert(
     `🌐 HƯỚNG DẪN ĐÓNG GÓP BẢN SAO LƯU LÊN MÁY CHỦ (0 QUOTA):\n\n` +
     `• Kỳ thi hiện tại: ${periodName} (${count} học sinh)\n\n` +
-    `1. Hiện tại máy chủ GitHub Pages đã có sẵn Bản sao lưu tự động backup_${periodId}.json.\n\n` +
-    `2. Bạn có thể bấm "Tải file sao lưu (.json)" để nhận file lqd_backup_${periodId}.json.\n\n` +
-    `3. Khi sang các kỳ thi mới (Cuối Kì 1, Giữa Kì 2, Cuối Kì 2), chỉ cần gửi file sao lưu tương ứng vào kho lưu trữ GitHub (Loner5555/score), hệ thống sẽ phân tách độc lập từng kỳ thi mà không bao giờ bị lẫn lộn!`
+    `1. Bấm "Tải file sao lưu (.json)" để nhận file backup_${periodId}.json (đúng chuẩn tên máy chủ đọc trực tiếp).\n\n` +
+    `2. Tải file đó lên kho lưu trữ GitHub (Loner5555/score) ở thư mục gốc.\n\n` +
+    `3. Hệ thống tự nhận diện cả backup_${periodId}.json lẫn lqd_backup_${periodId}.json và phân tách độc lập từng kỳ thi (không bao giờ lẫn lộn)!`
   );
 };
 
@@ -4248,11 +4273,8 @@ window.loadFromServerBackup = async function(isAutoFallback = false) {
   const rawSBD = document.getElementById("txtSBD").value;
   let sbdList = parseSBDs(rawSBD);
 
-  // Danh sách các URL dự phòng theo đúng kỳ thi đang chọn
-  const exactUrls = [
-    `./backup_${periodId}.json`,
-    `https://raw.githubusercontent.com/Loner5555/score/main/backup_${periodId}.json`
-  ];
+  // Danh sách các URL dự phòng theo đúng kỳ thi đang chọn (hỗ trợ cả backup_* và lqd_backup_*)
+  const exactUrls = getBackupCandidateUrls(periodId, false);
   const fallbackUrls = [
     `./backup_latest.json`,
     `https://raw.githubusercontent.com/Loner5555/score/main/backup_latest.json`
@@ -4346,11 +4368,11 @@ window.loadFromServerBackup = async function(isAutoFallback = false) {
   const wanted = new Set(sbdList);
 
   for (const item of validBackup) {
-    const sbd = String(item.sbd || (item.row && item.row[3]) || "").trim();
+    const sbd = normSBD(item.sbd || (item.row && item.row[3]) || "");
     if (wanted.has(sbd)) {
       records.push({
         sbd,
-        grade: String(item.grade || "12"),
+        grade: inferGrade(sbd, "", item.grade),
         periodId: matchedPeriod,
         periodName: activePeriodName,
         headerRow: item.headerRow || item.headers || [],
@@ -6226,7 +6248,7 @@ async function loadDatasetForPeriod(periodId) {
   if (entry && entry.records.length > 0) {
     return entry.records.filter(r => r.sbd !== "12026218");
   }
-  for (const url of [`./backup_${encodeURIComponent(periodId)}.json`, `https://raw.githubusercontent.com/Loner5555/score/main/backup_${encodeURIComponent(periodId)}.json`]) {
+  for (const url of getBackupCandidateUrls(periodId, false)) {
     try {
       const resp = await fetch(url, { cache: "no-cache" });
       if (resp.ok) {
